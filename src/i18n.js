@@ -12,7 +12,9 @@ i18n
       en,
       tr,
     },
+    supportedLngs: ['en', 'tr'],
     fallbackLng: 'en',
+    detection: { order: ['path'], caches: [] },
     debug: false,
     interpolation: {
       escapeValue: false,

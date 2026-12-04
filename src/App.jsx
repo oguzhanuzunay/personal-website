@@ -5,22 +5,20 @@ import Experience from './sections/Experience';
 import FeatureCards from './sections/FeatureCards';
 import Footer from './sections/Footer';
 import Hero from './sections/Hero';
-import LogoShowcase from './sections/LogoShowcase';
 import ShowcaseSection from './sections/ShowcaseSection';
 import TechStack from './sections/TechStack';
-import Testimonials from './sections/Testimonials';
 
 const MainContent = () => (
   <>
     <Navbar />
-    <Hero />
-    <ShowcaseSection />
-    <LogoShowcase />
-    <FeatureCards />
-    <Experience />
-    <TechStack />
-    <Testimonials />
-    <Contact />
+    <main>
+      <Hero />
+      <ShowcaseSection />
+      <FeatureCards />
+      <Experience />
+      <TechStack />
+      <Contact />
+    </main>
     <Footer />
   </>
 );
@@ -41,6 +39,7 @@ const App = () => {
         path="/:lang"
         element={<MainContent />}
       />
+      <Route path="/tr/index.html" element={<Navigate to="/tr" replace />} />
     </Routes>
   );
 };

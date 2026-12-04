@@ -1,197 +1,185 @@
 export const en = {
   translation: {
-    // Navbar translations
-    language: 'Language',
-    contactMe: 'Contact me',
     nav: {
-      home: 'Home',
-      about: 'About',
-      projects: 'Projects',
-      experience: 'Experience',
-      contact: 'Contact',
       work: 'Work',
+      experience: 'Experience',
       skills: 'Skills',
-      testimonials: 'Testimonials',
+      contact: 'Contact',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
     },
-    // Words section
     words: {
       ideas: 'Ideas',
-      concepts: 'Concepts',
-      designs: 'Designs',
+      products: 'Products',
+      funnels: 'Funnels',
       code: 'Code',
     },
-    // Hero section
     hero: {
       title: {
-        part1: 'Shaping',
-        part2: 'into Real Projects',
-        part3: 'that Deliver Results',
+        first: 'Product Manager',
+        second: 'for the Web',
       },
-      description: "Hi, I'm Oğuzhan, a developer based in Turkey with a passion for code.",
+      description:
+        'I’m an Istanbul-based product manager and co-founder with frontend roots, turning ideas into web and AI products that ship.',
       cta: 'See My Work',
     },
-    // Experience section
+    counter: {
+      web: 'Years building for the web (since 2021)',
+      companies: 'Companies co-founded',
+      brands: 'Global brands supported at Insider',
+      products: 'Live products at Future Autonoms',
+    },
+    work: {
+      title: 'Selected Work',
+      contributionTitle: 'What I did',
+      projects: {
+        stoa: {
+          title: 'StoA - AI recruitment platform',
+          role: 'Co-founder & Product Lead',
+          description:
+            'StoA is a two-sided AI recruitment platform for candidates and employers. It checks CV claims, runs first-round voice screenings, and ranks candidates. Employers make the hiring decisions.',
+          contributions: [
+            'I own the product vision, roadmap, and backlog and write requirements and acceptance criteria with the engineering team.',
+            'I manage releases through pull requests, coordinate user acceptance testing (UAT), and decide when to release to production.',
+            'I defined subscription tiers with quotas, created the pricing page, and designed and prototyped a gamified onboarding academy.',
+            'I overhauled Settings UX, ran a sprint for bug fixes and UX improvements, benchmarked StoA against a leading global competitor, and built the marketing site with a product film and industry landing pages.',
+            'I applied privacy by design with a recording retention policy under Turkey’s KVKK and by masking names, ages, and genders before AI scoring.',
+          ],
+        },
+        swipeToApply: {
+          title: 'SwipeToApply - Candidate experience',
+          description:
+            'A waitlist for a product where candidates apply with a swipe, built with Next.js and Cloudflare. The waitlist is the first step in the candidate funnel, followed by a CV generator.',
+        },
+        futureAutonoms: {
+          title: 'Future Autonoms - Company website',
+          description: 'The company website for the hiring ecosystem, built with Next.js.',
+        },
+      },
+    },
     experience: {
-      title: 'Professional Work Experience',
-      subtitle: '💼 My Career Overview',
-      date: '🗓️',
-      responsibilities: 'Responsibilities',
-      location: 'Location',
+      title: 'Experience',
+      location: 'Istanbul',
       positions: {
-        dizayngroup: {
+        futureAutonoms: {
+          company: 'Future Autonoms (StoA)',
+          title: 'Co-founder & Product Lead',
+          date: 'Feb 2026 - Present',
+          responsibilities: [
+            'Own the product vision, roadmap, and backlog for StoA. Define requirements and acceptance criteria with engineering.',
+            'Run the pull request release flow and user acceptance testing, and make production release decisions.',
+            'Define subscription tiers and quotas, create the pricing page, and prototype a gamified onboarding academy.',
+            'Overhaul Settings UX and apply privacy-by-design practices to voice recordings and AI scoring.',
+          ],
+        },
+        dizaynGroup: {
           company: 'Dizayn Group',
           title: 'Frontend Developer',
-          location: 'Istanbul, Turkey',
-          date: 'April 2024 - Present',
-          review:
-            "By combining technical skill with creative thinking, I improved page responsiveness and contributed to higher engagement and session duration on the company's platforms.",
+          date: 'Apr 2024 - Feb 2026',
           responsibilities: [
-            'Built and maintained scalable web applications using modern frameworks like Next.js, Tailwind CSS, and TypeScript.',
-            'Delivered fully responsive UI/UX experiences through Tailwind-based design systems.',
-            'Owned the development and maintenance of B2B Portals and corporate websites, ensuring speed and consistency.',
-            'Actively managed code versioning via Git and followed agile workflows for efficient delivery.',
+            'Built and maintained company websites and a B2B portal using Next.js, React, TypeScript, and Tailwind CSS.',
+            'Built responsive interfaces and worked with Git in an agile workflow.',
+          ],
+        },
+        redQueen: {
+          company: 'Red Queen',
+          title: 'Co-founder',
+          date: 'Feb 2023 - Apr 2024',
+          responsibilities: [
+            'Owned the end-to-end D2C e-commerce business, including the website and conversion rate optimisation.',
+            'Automated checkout and operations and managed remarketing.',
           ],
         },
         insider: {
           company: 'Insider',
-          title: 'Frontend Developer / Technical Support Engineer',
-          location: 'Istanbul, Turkey',
-          date: 'September 2021 - February 2023',
-          review:
-            'My proactive, client-first approach strengthened global partner trust and reduced technical resolution time significantly.',
+          title: 'Frontend Developer & Technical Support Engineer',
+          date: 'Sep 2021 - Feb 2023',
           responsibilities: [
-            'Delivered personalized frontend development and technical support to global enterprise clients (e.g., Turkish Airlines, Samsung, Allianz).',
-            'Solved complex JS-based issues via 1:1 meetings and support tickets with a 100% satisfaction rate.',
-            'Authored technical documentation across Confluence for global tech teams (Global, MENA, APAC).',
-            'Developed features using HTML, CSS, JS, jQuery, and React.',
+            'Built personalised on-site campaigns for Turkish Airlines, Singapore Airlines, Samsung, and Allianz with Insider’s JavaScript library, HTML, CSS, JavaScript, jQuery, and React.',
+            'Provided one-on-one technical support with a 100% satisfaction rate.',
+            'Wrote Confluence documentation for the Global, MENA, and APAC teams.',
           ],
         },
-        redqueen: {
-          company: 'Red Queen',
-          title: 'Co-Founder',
-          location: 'Istanbul, Turkey',
-          date: 'February 2023 - April 2024',
-          review:
-            'Through data-driven UX improvements and automation, we achieved record-high conversion rates and sustainable user acquisition.',
+        modelErp: {
+          company: 'Model ERP',
+          title: 'Frontend Developer (client: Beko Global)',
+          date: 'Jan 2021 - Sep 2021',
           responsibilities: [
-            'Built and scaled an e-commerce operation from scratch with a strong focus on conversion optimization.',
-            'Automated key systems, enhanced checkout flows, and implemented remarketing strategies.',
-            'Oversaw the entire digital process, from traffic generation to retention, ensuring peak performance.',
-          ],
-        },
-        arcelik: {
-          company: 'Arçelik',
-          title: 'Frontend Developer',
-          location: 'Istanbul, Turkey',
-          date: 'January 2021 - September 2021',
-          review:
-            'Improved UI consistency across Arçelik web assets, enhancing user satisfaction and reducing support tickets related to layout issues.',
-          responsibilities: [
-            "Developed responsive and cross-browser compatible user interfaces for Arçelik's digital platforms.",
-            'Built frontend solutions using HTML, JavaScript, CSS, jQuery, and SQL, ensuring clean and efficient code.',
-            'Closely collaborated with UI/UX designers to improve usability and accessibility in live production systems.',
+            'Built responsive, cross-browser interfaces using HTML, JavaScript, CSS, jQuery, and SQL.',
           ],
         },
       },
     },
-    // Counter section
-    counter: {
-      experience: 'Years of Experience',
-      clients: 'Satisfied Clients',
-      projects: 'Completed Projects',
-      retention: 'Client Retention Rate',
-    },
-    // Abilities section
     abilities: {
-      qualityFocus: {
-        title: 'Quality Focus',
-        desc: 'Delivering high-quality results while maintaining attention to every detail.',
+      outcomes: {
+        title: 'Start with the outcome',
+        description: 'Use product goals and metrics to decide what belongs on the roadmap.',
       },
-      communication: {
-        title: 'Reliable Communication',
-        desc: 'Keeping you updated at every step to ensure transparency and clarity.',
+      releases: {
+        title: 'Ship in small steps',
+        description: 'Work closely with engineers and break changes into small releases.',
       },
-      delivery: {
-        title: 'On-Time Delivery',
-        desc: 'Making sure projects are completed on schedule, with quality & attention to detail.',
+      interface: {
+        title: 'Care about UI details',
+        description: 'Bring a frontend perspective to the small interaction details that shape usability.',
       },
     },
-    // Tech stack section
     techStack: {
-      title: 'How I Can Contribute & My Key Skills',
-      subtitle: '🤝 What I Bring to the Table',
-      react: 'React Developer',
-      python: 'Python Developer',
-      backend: 'Backend Developer',
-      interactive: 'Interactive Developer',
-      project: 'Project Manager',
-      nextjs: 'Nextjs Developer',
-      ai: 'Ai Agent Developer',
-      description: {
-        react: 'Building modern web applications with React ecosystem',
-        python: 'Developing efficient Python solutions',
-        backend: 'Creating robust backend systems',
-        interactive: 'Crafting interactive user experiences',
-        project: 'Managing projects and team coordination',
-        nextjs: 'Building modern web applications with Next.js ecosystem',
-        ai: 'AI Agent Automation',
+      title: 'What I Bring',
+      skills: {
+        product: {
+          title: 'Product Management',
+          description: 'Roadmaps, backlogs, requirements',
+        },
+        growth: {
+          title: 'Growth & Conversion',
+          description: 'Funnels, onboarding, pricing',
+        },
+        frontend: {
+          title: 'Frontend Engineering',
+          description: 'React, Next.js, TypeScript',
+        },
+        ai: {
+          title: 'AI Agents & Automation',
+          description: 'LLM agents, n8n, voice AI',
+        },
+        delivery: {
+          title: 'Release & Delivery',
+          description: 'Git, pull requests, UAT, Scrum',
+        },
       },
     },
-    // Testimonials section
-    testimonials: {
-      title: 'What My Clients Say',
-      subtitle: '💬 Client Testimonials',
-      review1:
-        "I can't say enough good things about Oğuzhan. He was able to take our complex project requirements and turn them into a seamless, functional website. His problem-solving abilities are outstanding.",
-      review2:
-        'Working with Oğuzhan was a fantastic experience. He transformed our outdated website into a modern, user-friendly platform. His attention to detail and commitment to quality are unmatched.',
-      review3:
-        "Collaborating with Oğuzhan was an absolute pleasure. His professionalism and dedication to delivering exceptional results were evident throughout our project. If you're seeking to elevate your brand, he is the ideal partner.",
-      review4:
-        "Oğuzhan was a pleasure to work with. He turned our outdated website into a fresh, intuitive platform that's both modern and easy to navigate. Fantastic work overall.",
-      review5:
-        "Oğuzhan's expertise in web development is truly impressive. He delivered a robust and scalable solution for our e-commerce site, and our online sales have significantly increased since the launch.",
-      review6:
-        'Oğuzhan was a pleasure to work with. He understood our requirements perfectly and delivered a website that exceeded our expectations. His skills in both frontend and backend dev are top-notch.',
-    },
-    // Contact section
     contact: {
-      title: "Get in Touch – Let's Connect",
-      subtitle: "💬 Have questions or ideas? Let's talk! 🚀",
+      title: 'Get in Touch',
       form: {
         name: {
-          label: 'Your Name',
-          placeholder: "What's your good name?",
+          label: 'Name',
+          placeholder: 'Your name',
         },
         email: {
-          label: 'Your Email',
-          placeholder: "What's your email address?",
+          label: 'Email address',
+          placeholder: 'you@example.com',
         },
         message: {
-          label: 'Your Message',
-          placeholder: 'How can I help you?',
+          label: 'Message',
+          placeholder: 'What would you like to discuss?',
         },
         button: {
           sending: 'Sending...',
           send: 'Send Message',
         },
-        success:
-          "Your message has been sent successfully! I'll get back to you as soon as possible.",
+        success: 'Your message was sent.',
         errors: {
-          configuration:
-            'Email system configuration is missing. Please contact the site administrator.',
-          sending: 'An error occurred while sending the message. Please try again later.',
+          configuration: 'The form is unavailable. Please contact me on LinkedIn.',
+          sending: 'Your message could not be sent. Please try again.',
         },
       },
     },
-    // Footer section
     footer: {
-      terms: 'Terms & Conditions',
       rights: 'All rights reserved.',
       social: {
-        instagram: 'Visit my Instagram profile',
-        facebook: 'Visit my Facebook profile',
         linkedin: 'Visit my LinkedIn profile',
+        instagram: 'Visit my Instagram profile',
       },
     },
   },

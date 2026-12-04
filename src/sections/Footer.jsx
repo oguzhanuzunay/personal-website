@@ -4,40 +4,26 @@ import { socialImgs } from '../constants';
 const Footer = () => {
   const { t } = useTranslation();
 
-  const socialLinks = {
-    instagram: 'https://www.instagram.com/oguzhanzny/',
-    facebook: 'https://www.facebook.com/oguzhanzny',
-    linkedin: 'https://www.linkedin.com/in/oguzhanuzunay/',
-  };
-
   return (
     <footer className="footer">
       <div className="footer-container">
-        <div className="flex flex-col justify-center">
-          <p>{t('footer.terms')}</p>
-        </div>
         <div className="socials">
-          {socialImgs.map((socialImg, index) => (
+          {socialImgs.map(({ name, imgPath, url }) => (
             <a
-              key={index}
-              href={socialLinks[socialImg.name]}
+              key={name}
+              href={url}
               target="_blank"
               rel="noopener noreferrer"
               className="icon"
-              aria-label={t(`footer.social.${socialImg.name}`)}
+              aria-label={t(`footer.social.${name}`)}
             >
-              <img
-                src={socialImg.imgPath}
-                alt={`${socialImg.name} icon`}
-              />
+              <img src={imgPath} alt="" />
             </a>
           ))}
         </div>
-        <div className="flex flex-col justify-center">
-          <p className="text-center md:text-end">
-            © {new Date().getFullYear()} Oğuzhan Uzunay. {t('footer.rights')}
-          </p>
-        </div>
+        <p className="text-center md:text-end">
+          © {new Date().getFullYear()} Oğuzhan Uzunay. {t('footer.rights')}
+        </p>
       </div>
     </footer>
   );

@@ -1,6 +1,7 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import GlowCard from '../components/GlowCard';
@@ -11,182 +12,81 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Experience = () => {
   const { t } = useTranslation();
+  const sectionRef = useRef(null);
+  const timelineRef = useRef(null);
 
   useGSAP(() => {
-    // Loop through each timeline card and animate them in
-    // as the user scrolls to each card
-    gsap.utils.toArray('.timeline-card').forEach((card) => {
-      // Animate the card coming in from the left
-      // and fade in
+    gsap.utils.toArray('.timeline-card', sectionRef.current).forEach((card) => {
       gsap.from(card, {
-        // Move the card in from the left
         xPercent: -100,
-        // Make the card invisible at the start
         opacity: 0,
-        // Set the origin of the animation to the left side of the card
-        transformOrigin: 'left left',
-        // Animate over 1 second
         duration: 1,
-        // Use a power2 ease-in-out curve
         ease: 'power2.inOut',
-        // Trigger the animation when the card is 80% of the way down the screen
-        scrollTrigger: {
-          // The card is the trigger element
-          trigger: card,
-          // Trigger the animation when the card is 80% down the screen
-          start: 'top 80%',
-        },
+        scrollTrigger: { trigger: card, start: 'top 90%' },
       });
     });
 
-    // Animate the timeline height as the user scrolls
-    // from the top of the timeline to 70% down the screen
-    // The timeline height should scale down from 1 to 0
-    // as the user scrolls up the screen
-    gsap.to('.timeline', {
-      // Set the origin of the animation to the bottom of the timeline
-      transformOrigin: 'bottom bottom',
-      // Animate the timeline height over 1 second
-      ease: 'power1.inOut',
-      // Trigger the animation when the timeline is at the top of the screen
-      // and end it when the timeline is at 70% down the screen
+    gsap.to(timelineRef.current, {
+      scaleY: 0,
+      transformOrigin: 'bottom',
+      ease: 'none',
       scrollTrigger: {
-        trigger: '.timeline',
+        trigger: timelineRef.current.parentElement,
         start: 'top center',
-        end: '70% center',
-        // Update the animation as the user scrolls
-        onUpdate: (self) => {
-          // Scale the timeline height as the user scrolls
-          // from 1 to 0 as the user scrolls up the screen
-          gsap.to('.timeline', {
-            scaleY: 1 - self.progress,
-          });
-        },
+        end: 'bottom center',
+        scrub: true,
       },
     });
-
-    // Loop through each expText element and animate them in
-    // as the user scrolls to each text element
-    gsap.utils.toArray('.expText').forEach((text) => {
-      // Animate the text opacity from 0 to 1
-      // and move it from the left to its final position
-      // over 1 second with a power2 ease-in-out curve
-      gsap.from(text, {
-        // Set the opacity of the text to 0
-        opacity: 0,
-        // Move the text from the left to its final position
-        // (xPercent: 0 means the text is at its final position)
-        xPercent: 0,
-        // Animate over 1 second
-        duration: 1,
-        // Use a power2 ease-in-out curve
-        ease: 'power2.inOut',
-        // Trigger the animation when the text is 60% down the screen
-        scrollTrigger: {
-          // The text is the trigger element
-          trigger: text,
-          // Trigger the animation when the text is 60% down the screen
-          start: 'top 60%',
-        },
-      });
-    }, '<'); // position parameter - insert at the start of the animation
-  }, []);
+  }, { scope: sectionRef });
 
   return (
-    <section
-      id="experience"
-      className="flex-center md:mt-40 mt-20 section-padding xl:px-0"
-    >
-      <div className="w-full h-full md:px-20 px-5">
-        <TitleHeader
-          title={t('experience.title')}
-          sub={t('experience.subtitle')}
-        />
-        <div className="mt-32 relative">
-          <div className="relative z-50 xl:space-y-32 space-y-10">
-            {expCards.map((card) => (
-              <div
-                key={card.title}
-                className="exp-card-wrapper"
-              >
-                <div className="xl:w-2/6">
-                  <GlowCard card={card}>
-                    <div>
-                      <img
-                        src={card.imgPath}
-                        alt="exp-img"
-                      />
-                      <p className="text-white-50 mt-5 text-lg italic">
-                        {t(
-                          `experience.positions.${card.company
-                            .toLowerCase()
-                            .replace(/\s+/g, '')}.review`,
-                        )}
+    <section id="experience" ref={sectionRef} className="flex-center section-padding xl:px-0">
+      <div className="w-full md:px-20 px-5">
+        <TitleHeader title={t('experience.title')} />
+        <div className="relative mt-16 md:mt-24">
+          <div className="timeline-wrapper" aria-hidden="true">
+            <div className="timeline" ref={timelineRef} />
+            <div className="gradient-line h-full" />
+          </div>
+          <div className="relative z-40 xl:space-y-24 space-y-12">
+            {expCards.map(({ key, imgPath, logoPath, initials }) => {
+              const position = t(`experience.positions.${key}`, { returnObjects: true });
+
+              return (
+                <article key={key} className="exp-card-wrapper">
+                  <div className="hidden xl:block" aria-hidden="true">
+                    <GlowCard>
+                      {imgPath ? (
+                        <img src={imgPath} alt="" className="max-h-28 max-w-full object-contain" />
+                      ) : (
+                        <span className="text-5xl font-semibold text-white-50">{initials}</span>
+                      )}
+                    </GlowCard>
+                  </div>
+                  <div className="flex items-start md:gap-10 gap-4">
+                    <div className="timeline-logo" aria-hidden="true">
+                      {logoPath ? (
+                        <img src={logoPath} alt="" className="size-6 object-contain md:size-12" />
+                      ) : (
+                        <span className="font-semibold text-white-50">{initials}</span>
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-medium text-white-50">{position.company}</h3>
+                      <p className="mt-1 text-xl md:text-3xl font-semibold">{position.title}</p>
+                      <p className="mt-3 text-white-50">
+                        {t('experience.location')} · {position.date}
                       </p>
-                    </div>
-                  </GlowCard>
-                </div>
-                <div className="xl:w-4/6">
-                  <div className="flex items-start">
-                    <div className="timeline-wrapper">
-                      <div className="timeline" />
-                      <div className="gradient-line w-1 h-full" />
-                    </div>
-                    <div className="expText flex xl:gap-20 md:gap-10 gap-5 relative z-20">
-                      <div className="timeline-logo">
-                        <img
-                          src={card.logoPath}
-                          alt="logo"
-                        />
-                      </div>
-                      <div>
-                        <h1 className="font-semibold text-3xl">
-                          {t(
-                            `experience.positions.${card.company
-                              .toLowerCase()
-                              .replace(/\s+/g, '')}.title`,
-                          )}
-                        </h1>
-                        <p className="my-5 text-white-50">
-                          {t('experience.date')}&nbsp;
-                          {t(
-                            `experience.positions.${card.company
-                              .toLowerCase()
-                              .replace(/\s+/g, '')}.date`,
-                          )}
-                        </p>
-                        <p className="text-white-50">
-                          {t('experience.location')}&nbsp;
-                          {t(
-                            `experience.positions.${card.company
-                              .toLowerCase()
-                              .replace(/\s+/g, '')}.location`,
-                          )}
-                        </p>
-                        <p className="text-[#839CB5] italic mt-5">
-                          {t('experience.responsibilities')}
-                        </p>
-                        <ul className="list-disc ms-5 mt-5 flex flex-col gap-5 text-white-50">
-                          {t(
-                            `experience.positions.${card.company
-                              .toLowerCase()
-                              .replace(/\s+/g, '')}.responsibilities`,
-                            { returnObjects: true },
-                          ).map((responsibility, index) => (
-                            <li
-                              key={index}
-                              className="text-lg"
-                            >
-                              {responsibility}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      <ul className="list-disc ms-5 mt-4 space-y-2 text-white-50 md:text-lg">
+                        {position.responsibilities.map((responsibility) => (
+                          <li key={responsibility}>{responsibility}</li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

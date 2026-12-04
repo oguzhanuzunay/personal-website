@@ -34,6 +34,10 @@ const NavBar = () => {
     }
   }, [lang, i18n]);
 
+  useEffect(() => {
+    document.documentElement.lang = i18n.resolvedLanguage;
+  }, [i18n.resolvedLanguage]);
+
   const handleLanguageChange = (newLang) => {
     navigate(`/${newLang}`);
     setIsMenuOpen(false);
@@ -61,7 +65,9 @@ const NavBar = () => {
         <button
           className="md:hidden flex flex-col justify-center items-center gap-1.5 p-2"
           onClick={toggleMenu}
-          aria-label="Toggle menu"
+          aria-label={t(isMenuOpen ? 'nav.closeMenu' : 'nav.openMenu')}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
         >
           <span
             className={`h-0.5 w-6 bg-white transition-all duration-300 ${
@@ -83,13 +89,13 @@ const NavBar = () => {
         {/* Desktop Navigation */}
         <nav className="hidden md:block">
           <ul className="flex items-center gap-8">
-            {navLinks.map(({ link, name }) => (
+            {navLinks.map(({ link, key }) => (
               <li
-                key={name}
+                key={key}
                 className="group"
               >
                 <a href={link}>
-                  <span>{t(`nav.${name.toLowerCase()}`)}</span>
+                  <span>{t(`nav.${key}`)}</span>
                   <span className="underline" />
                 </a>
               </li>
@@ -120,15 +126,16 @@ const NavBar = () => {
           className="contact-btn group hidden md:block"
         >
           <div className="inner">
-            <span>{t('contactMe')}</span>
+            <span>{t('nav.contact')}</span>
           </div>
         </a>
 
         {/* Mobile Navigation */}
         <div
+          id="mobile-menu"
           className={`${
             isMenuOpen ? 'flex' : 'hidden'
-          } p-6 bg-gradient-to-b from-[#151030]/95 to-[#050816]/95 backdrop-blur-md absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
+          } md:hidden p-6 bg-gradient-to-b from-[#151030]/95 to-[#050816]/95 backdrop-blur-md absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
         >
           <div className="flex flex-col h-full">
             <div className="flex justify-between items-center mb-8">
@@ -142,23 +149,23 @@ const NavBar = () => {
               <button
                 className="p-2"
                 onClick={toggleMenu}
-                aria-label="Close menu"
+                aria-label={t('nav.closeMenu')}
               >
                 <span className="text-3xl text-white">&times;</span>
               </button>
             </div>
             <nav className="flex-1">
               <ul className="flex flex-col gap-6">
-                {navLinks.map(({ link, name }) => (
+                {navLinks.map(({ link, key }) => (
                   <li
-                    key={name}
+                    key={key}
                     className="text-xl"
                   >
                     <a
                       href={link}
                       onClick={handleNavClick}
                     >
-                      <span>{t(`nav.${name.toLowerCase()}`)}</span>
+                      <span>{t(`nav.${key}`)}</span>
                     </a>
                   </li>
                 ))}
@@ -188,7 +195,7 @@ const NavBar = () => {
                     className="inline-block px-6 py-3 bg-white text-black rounded"
                     onClick={handleNavClick}
                   >
-                    {t('contactMe')}
+                    {t('nav.contact')}
                   </a>
                 </li>
               </ul>

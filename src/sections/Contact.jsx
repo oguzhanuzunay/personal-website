@@ -39,13 +39,6 @@ const Contact = () => {
     setLoading(true);
     setStatus({ type: '', message: '' });
 
-    // Map form state back to EmailJS field names
-    const emailJSData = {
-      from_name: form.name,
-      from_email: form.email,
-      message: form.message,
-    };
-
     if (
       !import.meta.env.VITE_APP_EMAILJS_SERVICE_ID ||
       !import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID ||
@@ -89,10 +82,7 @@ const Contact = () => {
       className="flex-center section-padding"
     >
       <div className="w-full h-full md:px-10 px-5">
-        <TitleHeader
-          title={t('contact.title')}
-          sub={t('contact.subtitle')}
-        />
+        <TitleHeader title={t('contact.title')} />
         <div className="grid-12-cols mt-16">
           <div className="xl:col-span-5">
             <div className="flex-center card-border rounded-xl p-10">

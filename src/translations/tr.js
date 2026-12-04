@@ -1,198 +1,186 @@
 export const tr = {
   translation: {
-    // Navbar translations
-    language: 'Dil',
-    contactMe: 'İletişime Geç',
     nav: {
-      home: 'Ana Sayfa',
-      about: 'Hakkımda',
-      projects: 'Projeler',
+      work: 'Çalışmalar',
       experience: 'Deneyim',
+      skills: 'Yetkinlikler',
       contact: 'İletişim',
-      work: 'Çalışmalarım',
-      skills: 'Yeteneklerim',
-      testimonials: 'Müşteri Yorumları',
+      openMenu: 'Menüyü aç',
+      closeMenu: 'Menüyü kapat',
     },
-    // Words section
     words: {
       ideas: 'Fikirler',
-      concepts: 'Konseptler',
-      designs: 'Tasarımlar',
+      products: 'Ürünler',
+      funnels: 'Dönüşüm',
       code: 'Kod',
     },
-    // Hero section
     hero: {
       title: {
-        part1: '-',
-        part2: 'Gerçek Projelere',
-        part3: 'Çeviriyorum',
+        first: 'Web Ürün',
+        second: 'Yöneticisi',
       },
-      description: "Merhaba, ben Oğuzhan. Kod tutkusu olan Türkiye'de yaşayan bir Mühendisim.",
-      cta: 'Çalışmalarım',
+      description:
+        'İstanbul’da fikirleri web ve yapay zekâ ürünlerine dönüştürüp yayına alan, frontend kökenli bir ürün yöneticisi ve kurucu ortağım.',
+      cta: 'Çalışmalarımı Gör',
     },
-    // Experience section
+    counter: {
+      web: 'Yıldır web için ürün geliştiriyorum (2021’den beri)',
+      companies: 'Kurucu ortağı olduğum şirket',
+      brands: 'Insider’da destek verdiğim global marka',
+      products: 'Future Autonoms’ta yayındaki ürün',
+    },
+    work: {
+      title: 'Seçili Çalışmalar',
+      contributionTitle: 'Katkılarım',
+      projects: {
+        stoa: {
+          title: 'StoA - Yapay zekâ destekli işe alım platformu',
+          role: 'Kurucu Ortak ve Ürün Lideri',
+          description:
+            'StoA, adayları ve işverenleri buluşturan bir işe alım platformu. Özgeçmişteki beyanları kontrol eder, ilk tur sesli ön görüşmeleri yürütür ve adayları sıralar. İşe alım kararını işveren verir.',
+          contributions: [
+            'Ürün vizyonunu, yol haritasını ve iş listesini yönetiyorum. Gereksinimleri ve kabul kriterlerini mühendislik ekibiyle birlikte belirliyorum.',
+            'Sürüm sürecini pull request’lerle yürütüyor, kullanıcı kabul testlerini (UAT) koordine ediyor ve canlıya geçiş kararlarını alıyorum.',
+            'Kotalı abonelik paketlerini ve fiyatlandırma sayfasını hazırladım. Oyunlaştırılmış bir başlangıç akademisi tasarlayıp prototipini geliştirdim.',
+            'Ayarlar deneyimini yeniledim, hata düzeltme ve UX iyileştirme sprinti yürüttüm, StoA’yı önde gelen bir global rakiple karşılaştırdım. Ürün filmi ve sektörlere özel açılış sayfaları içeren pazarlama sitesini geliştirdim.',
+            'Gizliliği tasarıma dahil ettim. KVKK kapsamında ses kayıtları için saklama politikası belirledim ve yapay zekâ puanlamasından önce ad, yaş ve cinsiyet bilgilerini maskeledim.',
+          ],
+        },
+        swipeToApply: {
+          title: 'SwipeToApply - Aday deneyimi',
+          description:
+            'Adayların kaydırarak başvurduğu ürün için Next.js ve Cloudflare ile hazırlanmış bir bekleme listesi sayfası. Aday yolculuğunun ilk adımı bekleme listesi, ikinci adımı ise özgeçmiş oluşturucu.',
+        },
+        futureAutonoms: {
+          title: 'Future Autonoms - Şirket sitesi',
+          description: 'İşe alım ekosistemi için Next.js ile geliştirilen şirket sitesi.',
+        },
+      },
+    },
     experience: {
-      title: 'Profesyonel İş Deneyimi',
-      subtitle: '💼 Kariyer Geçmişim',
-      date: '🗓️',
-      responsibilities: 'Sorumluluklar',
-      location: 'Konum',
+      title: 'Deneyim',
+      location: 'İstanbul',
       positions: {
-        dizayngroup: {
+        futureAutonoms: {
+          company: 'Future Autonoms (StoA)',
+          title: 'Kurucu Ortak ve Ürün Lideri',
+          date: 'Şubat 2026 - Günümüz',
+          responsibilities: [
+            'StoA’nın ürün vizyonunu, yol haritasını ve iş listesini yönetiyorum. Gereksinimleri ve kabul kriterlerini mühendislik ekibiyle birlikte belirliyorum.',
+            'Sürüm akışını pull request’lerle yönetiyor, kullanıcı kabul testlerini yürütüyor ve canlıya geçiş kararlarını alıyorum.',
+            'Abonelik paketlerini, kotaları ve fiyatlandırma sayfasını hazırladım. Oyunlaştırılmış bir başlangıç akademisinin prototipini geliştirdim.',
+            'Ayarlar deneyimini yeniledim. Ses kayıtları ve yapay zekâ puanlaması için gizliliği tasarım aşamasına dahil ettim.',
+          ],
+        },
+        dizaynGroup: {
           company: 'Dizayn Group',
           title: 'Frontend Geliştirici',
-          location: 'İstanbul, Türkiye',
-          date: 'Nisan 2024 - Günümüz',
-          review:
-            'Teknik uzmanlığımı yaratıcı yaklaşımlarla birleştirerek sayfa hızlarını artırdım ve kullanıcı etkileşim sürelerinde anlamlı artışlar sağladım.',
+          date: 'Nisan 2024 - Şubat 2026',
           responsibilities: [
-            "Next.js, Tailwind CSS ve TypeScript gibi modern framework'lerle ölçeklenebilir web uygulamaları geliştirdim.",
-            'Tailwind tabanlı tasarım sistemiyle tamamen responsive kullanıcı deneyimleri sundum.',
-            'B2B portallar ve kurumsal sitelerin tüm geliştirme ve bakım süreçlerini üstlendim.',
-            'Git ile versiyon kontrol süreçlerini yönettim ve çevik iş akışlarına aktif katkı sağladım.',
+            'Next.js, React, TypeScript ve Tailwind CSS ile şirket siteleri ve bir B2B portalı geliştirdim, bakımlarını yürüttüm.',
+            'Farklı ekran boyutlarına uyumlu arayüzler geliştirdim. Çevik iş akışında Git kullandım.',
+          ],
+        },
+        redQueen: {
+          company: 'Red Queen',
+          title: 'Kurucu Ortak',
+          date: 'Şubat 2023 - Nisan 2024',
+          responsibilities: [
+            'Doğrudan tüketiciye satış yapan e-ticaret işini, site yönetimi ve dönüşüm oranı optimizasyonu dahil olmak üzere uçtan uca yönettim.',
+            'Ödeme ve operasyon süreçlerini otomatikleştirdim, yeniden pazarlamayı yönettim.',
           ],
         },
         insider: {
           company: 'Insider',
-          title: 'Frontend Geliştirici / Teknik Destek Mühendisi',
-          location: 'İstanbul, Türkiye',
+          title: 'Frontend Geliştirici ve Teknik Destek Mühendisi',
           date: 'Eylül 2021 - Şubat 2023',
-          review:
-            'Müşteri odaklı yaklaşımım, global iş ortaklarının güvenini pekiştirdi ve teknik çözüm süresini önemli ölçüde azalttı.',
           responsibilities: [
-            'THY, Samsung ve Allianz gibi global kurumsal müşterilere özel frontend geliştirme ve teknik destek sağladım.',
-            '1:1 toplantılar ve ticket sistemi üzerinden %100 memnuniyetle karmaşık JS sorunlarını çözdüm.',
-            'Global teknik ekipler için Confluence üzerinden kapsamlı teknik dökümanlar hazırladım.',
-            'HTML, CSS, JS, jQuery ve React ile web bileşenleri geliştirdim.',
+            'Turkish Airlines, Singapore Airlines, Samsung ve Allianz için site içi kişiselleştirme kampanyaları geliştirdim. Insider’ın JavaScript kütüphanesini, HTML, CSS, JavaScript, jQuery ve React’i kullandım.',
+            'Bire bir teknik destek verdim ve bu destekte %100 memnuniyet oranı elde ettim.',
+            'Global, MENA ve APAC ekipleri için Confluence’ta teknik dokümantasyon hazırladım.',
           ],
         },
-        redqueen: {
-          company: 'Red Queen',
-          title: 'Kurucu Ortak',
-          location: 'İstanbul, Türkiye',
-          date: 'Şubat 2023 - Nisan 2024',
-          review:
-            'Veriye dayalı UX iyileştirmeleri ve otomasyonlarla dönüşüm oranlarında rekor seviyelere ulaştık ve sürdürülebilir kullanıcı kazanımı sağladık.',
-          responsibilities: [
-            'Sıfırdan bir e-ticaret sistemi kurarak dönüşüm optimizasyonuna odaklandım.',
-            'Ödeme süreçlerini optimize ettim, sistemleri otomatikleştirdim ve remarketing stratejileri geliştirdim.',
-            'Trafik artırımı ve kullanıcı bağlılığı süreçlerini uçtan uca yönettim.',
-          ],
-        },
-        arcelik: {
-          company: 'Arçelik',
-          title: 'Frontend Geliştirici',
-          location: 'İstanbul, Türkiye',
+        modelErp: {
+          company: 'Model ERP',
+          title: 'Frontend Geliştirici (müşteri: Beko Global)',
           date: 'Ocak 2021 - Eylül 2021',
-          review:
-            'Arçelik web arayüzlerinde tutarlılığı artırarak kullanıcı memnuniyetini yükselttim ve arayüz kaynaklı destek taleplerini azalttım.',
           responsibilities: [
-            "Arçelik'in dijital platformları için tüm cihaz ve tarayıcılarla uyumlu responsive kullanıcı arayüzleri geliştirdim.",
-            'HTML, JavaScript, CSS, jQuery ve SQL kullanarak verimli ve temiz frontend çözümleri sundum.',
-            'UI/UX tasarımcılarla yakın çalışarak canlı sistemlerde kullanılabilirlik ve erişilebilirlik seviyesini artırdım.',
+            'HTML, JavaScript, CSS, jQuery ve SQL kullanarak farklı ekran boyutlarında ve tarayıcılarda çalışan arayüzler geliştirdim.',
           ],
         },
       },
     },
-    // Counter section
-    counter: {
-      experience: 'Yıllık Deneyim',
-      clients: 'Memnun Müşteri',
-      projects: 'Tamamlanan Proje',
-      retention: 'Müşteri Tutma Oranı',
-    },
-    // Abilities section
     abilities: {
-      qualityFocus: {
-        title: 'Kalite Odaklı',
-        desc: 'Her detaya dikkat ederek yüksek kaliteli sonuçlar sunuyorum.',
+      outcomes: {
+        title: 'Önce sonuç',
+        description: 'Yol haritasındaki öncelikleri ürün hedeflerine ve metriklere göre belirle.',
       },
-      communication: {
-        title: 'Güvenilir İletişim',
-        desc: 'Şeffaflık ve netlik için her adımda sizi bilgilendiriyorum.',
+      releases: {
+        title: 'Küçük adımlarla yayınla',
+        description: 'Mühendislerle yakın çalış ve değişiklikleri küçük sürümler halinde yayınla.',
       },
-      delivery: {
-        title: 'Zamanında Teslimat',
-        desc: 'Projelerin kalite ve detaylara dikkat edilerek zamanında tamamlanmasını sağlıyorum.',
+      interface: {
+        title: 'Arayüz detaylarına özen göster',
+        description: 'Kullanımı etkileyen küçük etkileşimleri frontend bakışıyla ele al.',
       },
     },
-    // Tech stack section
     techStack: {
-      title: 'Nasıl Katkı Sağlarım & Temel Yeteneklerim',
-      subtitle: '🤝 Neler Sunabilirim',
-      react: 'React Geliştirici',
-      python: 'Python Geliştirici',
-      backend: 'Backend Geliştirici',
-      nextjs: 'Nextjs Geliştirici',
-      ai: 'Ai Agent Geliştirici',
-      interactive: 'Etkileşimli Geliştirici',
-      project: 'Proje Yöneticisi',
-      description: {
-        react: 'React ekosistemi ile modern web uygulamaları geliştirme',
-        python: 'Verimli Python çözümleri geliştirme',
-        backend: 'Sağlam backend sistemleri oluşturma',
-        interactive: 'Etkileşimli kullanıcı deneyimleri tasarlama',
-        project: 'Proje ve takım koordinasyonu yönetimi',
-        Nextjs: 'Next.js ekosistemi ile modern web uygulamaları geliştirme',
-        ai: 'AI Agent Otomasyonları',
+      title: 'Yetkinliklerim',
+      skills: {
+        product: {
+          title: 'Ürün Yönetimi',
+          description: 'Yol haritası, iş listesi, gereksinimler',
+        },
+        growth: {
+          title: 'Büyüme ve Dönüşüm',
+          description: 'Dönüşüm akışları, kullanıcı başlangıcı, fiyatlandırma',
+        },
+        frontend: {
+          title: 'Frontend Geliştirme',
+          description: 'React, Next.js, TypeScript',
+        },
+        ai: {
+          title: 'Yapay Zekâ Ajanları ve Otomasyon',
+          description: 'LLM ajanları, n8n, sesli yapay zekâ',
+        },
+        delivery: {
+          title: 'Sürüm Yönetimi',
+          description: 'Git, pull request, kullanıcı kabul testi, Scrum',
+        },
       },
     },
-    // Testimonials section
-    testimonials: {
-      title: 'Müşterilerim Ne Diyor',
-      subtitle: '💬 Müşteri Yorumları',
-      review1:
-        'Oğuzhan hakkında yeterince iyi şey söyleyemem. Karmaşık proje gereksinimlerimizi alıp sorunsuz, işlevsel bir web sitesine dönüştürmeyi başardı. Problem çözme yetenekleri olağanüstü.',
-      review2:
-        'Oğuzhan ile çalışmak harikaydı. Eski web sitemizi modern ve kullanıcı dostu bir platforma dönüştürdü. Detaylara olan dikkati ve kaliteye olan bağlılığı benzersiz.',
-      review3:
-        'Oğuzhan ile işbirliği yapmak büyük bir zevkti. Profesyonelliği ve istisnai sonuçlar sunmaya olan bağlılığı projemiz boyunca kendini gösterdi. Markanızı yükseltmek istiyorsanız, ideal ortak kendisi.',
-      review4:
-        'Oğuzhan ile çalışmak çok keyifliydi. Eski web sitemizi hem modern hem de kullanımı kolay, yeni ve sezgisel bir platforma dönüştürdü. Genel olarak muhteşem bir iş çıkardı.',
-      review5:
-        "Oğuzhan'ın web geliştirmedeki uzmanlığı gerçekten etkileyici. E-ticaret sitemiz için sağlam ve ölçeklenebilir bir çözüm sundu ve lansmandan bu yana online satışlarımız önemli ölçüde arttı.",
-      review6:
-        'Oğuzhan ile çalışmak harikaydı. Gereksinimlerimizi mükemmel bir şekilde anladı ve beklentilerimizin ötesinde bir web sitesi teslim etti. Frontend ve backend geliştirmedeki becerileri üst düzeyde.',
-    },
-    // Contact section
     contact: {
-      title: 'İletişime Geçin – Bağlantı Kuralım',
-      subtitle: '💬 Sorularınız veya fikirleriniz mi var? Konuşalım! 🚀',
+      title: 'İletişim',
       form: {
         name: {
           label: 'Adınız',
-          placeholder: 'Adınız nedir?',
+          placeholder: 'Adınız ve soyadınız',
         },
         email: {
-          label: 'E-posta Adresiniz',
-          placeholder: 'E-posta adresiniz nedir?',
+          label: 'E-posta adresiniz',
+          placeholder: 'siz@ornek.com',
         },
         message: {
           label: 'Mesajınız',
-          placeholder: 'Size nasıl yardımcı olabilirim?',
+          placeholder: 'Ne hakkında konuşmak istersiniz?',
         },
         button: {
           sending: 'Gönderiliyor...',
           send: 'Mesaj Gönder',
         },
-        success: 'Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapacağım.',
+        success: 'Mesajınız gönderildi.',
         errors: {
-          configuration:
-            'E-posta sistemi yapılandırması eksik. Lütfen site yöneticisiyle iletişime geçin.',
-          sending: 'Mesaj gönderilirken bir hata oluştu. Lütfen daha sonra tekrar deneyin.',
+          configuration: 'Form şu anda kullanılamıyor. Bana LinkedIn üzerinden ulaşabilirsiniz.',
+          sending: 'Mesajınız gönderilemedi. Lütfen tekrar deneyin.',
         },
       },
     },
-    // Footer section
     footer: {
-      terms: 'Kullanım Koşulları',
       rights: 'Tüm hakları saklıdır.',
       social: {
-        instagram: 'Instagram profilimi ziyaret et',
-        facebook: 'Facebook profilimi ziyaret et',
         linkedin: 'LinkedIn profilimi ziyaret et',
+        instagram: 'Instagram profilimi ziyaret et',
       },
     },
-    // Other sections will be added as needed
   },
 };
