@@ -355,11 +355,11 @@ section {
   }
 
   .tech-grid {
-    @apply mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:gap-6;
+    @apply mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4 xl:gap-6;
   }
 
   .tech-icon-wrapper {
-    @apply flex justify-center items-center w-full max-w-52 h-48 relative cursor-grab;
+    @apply pointer-events-none relative mx-auto mb-4 h-32 w-full max-w-52;
   }
 
   form {
@@ -417,26 +417,20 @@ section {
   0% {
     transform: translateY(0);
   }
-  12.5% {
-    transform: translateY(-12.5%);
+  20% {
+    transform: translateY(-10%);
   }
-  25% {
-    transform: translateY(-25%);
+  40% {
+    transform: translateY(-20%);
   }
-  37.5% {
-    transform: translateY(-37.5%);
+  60% {
+    transform: translateY(-30%);
   }
-  50% {
+  80% {
+    transform: translateY(-40%);
+  }
+  100% {
     transform: translateY(-50%);
-  }
-  62.5% {
-    transform: translateY(-62.5%);
-  }
-  75% {
-    transform: translateY(-75%);
-  }
-  87.5% {
-    transform: translateY(-87.5%);
   }
 }
 

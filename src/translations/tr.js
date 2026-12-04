@@ -11,16 +11,17 @@ export const tr = {
     words: {
       ideas: 'Fikirler',
       products: 'Ürünler',
-      funnels: 'Dönüşüm',
-      code: 'Kod',
+      funnels: 'Dönüşüm Hunileri',
+      agents: 'Yapay Zekâ Ajanları',
+      films: 'Filmler',
     },
     hero: {
       title: {
-        first: 'Web Ürün',
-        second: 'Yöneticisi',
+        first: 'Kurucu Ortak',
+        second: 'Ürün Geliştirici',
       },
       description:
-        'İstanbul’da fikirleri web ve yapay zekâ ürünlerine dönüştürüp yayına alan, frontend kökenli bir ürün yöneticisi ve kurucu ortağım.',
+        'İstanbul’da yaşayan, frontend kökenli bir kurucu ortak ve ürün geliştiriciyim. Büyüme ve pazarlama odağıyla ürünleri fikirden lansmana taşır, her gün yapay zekâ ajanlarıyla çalışırım.',
       cta: 'Çalışmalarımı Gör',
     },
     counter: {
@@ -126,44 +127,56 @@ export const tr = {
     },
     techStack: {
       title: 'Temel Yetkinlikler',
-      subtitle: 'Bir ürün ekibine kattıklarım',
+      subtitle: 'Fikirden lansmana',
       whereLabel: 'Nerede:',
       skills: {
         product: {
-          title: 'Ürün Stratejisi ve Yol Haritası',
-          description: 'Şirket hedeflerini önceliklendirilmiş bir yol haritasına ve ekibin hayata geçirebileceği bir iş listesine dönüştürürüm.',
+          title: 'Ürün Yönetimi',
+          description: 'Hedefleri önceliklendirilmiş bir yol haritasına ve ekibin hayata geçirebileceği bir iş listesine dönüştürürüm.',
           where: 'StoA, kurucu ortak ve ürün lideri',
-          chips: ['Ürün vizyonu', 'Yol haritası', 'İş listesi önceliklendirme', 'Ürün özetleri', 'Kullanıcı hikâyeleri', 'Kabul kriterleri'],
-        },
-        growth: {
-          title: 'Büyüme ve Dönüşüm',
-          description: 'Kullanıcıların hangi adımda ayrıldığını tespit eder, onları kaybettiğimiz akışı yeniden tasarlarım.',
-          where: 'StoA’da fiyatlandırma ve ilk kullanım akışı, Insider’da kişiselleştirilmiş kampanyalar, Red Queen’de e-ticaret',
-          chips: ['Dönüşüm hunileri', 'İlk kullanım akışı', 'Fiyatlandırma ve paketleme', 'Kişiselleştirme', 'Yeniden pazarlama', 'Dönüşüm oranı optimizasyonu'],
-        },
-        ux: {
-          title: 'UX ve Arayüz Ustalığı',
-          description: 'Dönüşüm odaklı kullanıcı deneyimlerini piksel düzeyinde özenle tasarlarım.',
-          where: 'Web arayüzü geliştirmede 5 yılı aşkın deneyim',
-          chips: ['Dönüşüm odaklı UX', 'Açılış sayfaları', 'Duyarlı arayüzler', 'Tasarım incelemeleri', 'UX denetimleri'],
+          chips: ['Ürün vizyonu', 'Yol haritası', 'İşleri önceliklendirme', 'Kullanıcı hikâyeleri', 'Kabul kriterleri', 'Çevik geliştirme / Scrum', 'Sürüm yönetimi'],
         },
         frontend: {
-          title: 'Web Mühendisliği',
-          description: 'Geliştiricilerle aynı dili konuşur, teknik kararların önündeki engelleri kaldırırım.',
-          where: 'Insider, Dizayn Group, Model ERP',
-          chips: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'REST API’leri', 'SDLC'],
+          title: 'Frontend Mühendisliği',
+          description: 'Hızlı ve farklı ekranlara uyum sağlayan web ürünleri geliştirir, geliştiricilerle aynı dili konuşurum.',
+          where: 'Insider, Dizayn Group, Model ERP, StoA',
+          chips: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Three.js', 'REST API’leri'],
         },
-        delivery: {
-          title: 'Teslimat ve Yayın',
-          description: 'Küçük sürümleri sık aralıklarla, günler içinde yayına alırım.',
-          where: 'StoA’da sürüm akışı, Insider’da global ekipler için dokümantasyon',
-          chips: ['Agile / Scrum', 'Pull request akışı', 'UAT', 'Sürüm yönetimi', 'Git / GitHub', 'Teknik dokümantasyon'],
+        design: {
+          title: 'UX ve UI Tasarımı',
+          description: 'Dönüşüm odaklı arayüzler tasarlar, her pikselin ayrıntısına özen gösteririm.',
+          where: 'Web arayüzü geliştirmede 5 yılı aşkın deneyim',
+          chips: ['Dönüşüm odaklı UX', 'Açılış sayfaları', 'Ekrana uyumlu arayüzler', 'Tasarım sistemleri', 'UX denetimleri'],
+        },
+        growth: {
+          title: 'Büyüme ve Pazarlama',
+          description: 'Kullanıcıların hangi adımda ayrıldığını belirler, o akışı yeniden tasarlarım.',
+          where: 'StoA’da fiyatlandırma ve ilk kullanım akışı, Insider’da kişiselleştirilmiş kampanyalar, Red Queen’de e-ticaret',
+          chips: ['Dönüşüm hunileri', 'İlk kullanım akışı', 'Fiyatlandırma ve paketler', 'Kişiselleştirme', 'Yeniden pazarlama', 'Nöropazarlama', 'Dijital pazarlama'],
         },
         ai: {
-          title: 'Yapay Zekâ Ürünleri ve Otomasyon',
-          description: 'Yapay zekâyı hem ürüne hem de ürünü destekleyen iş süreçlerine entegre ederim.',
+          title: 'Yapay Zekâ Ajanları',
+          description: 'Yapay zekâ ajanlarını birlikte çalıştırarak günlük ürün, içerik ve satış işlerini yürütürüm.',
+          where: 'StoA ve Future Autonoms',
+          chips: ['LLM ajanları', 'Çoklu model orkestrasyonu', 'Claude', 'Codex', 'Gemini', 'Bağlam mühendisliği', 'Gizlilik odaklı yapay zekâ puanlaması'],
+        },
+        automation: {
+          title: 'Otomasyon',
+          description: 'Rutin işlerin kendiliğinden yürümesi için araçları birbirine bağlarım.',
+          where: 'Future Autonoms’ta satış ve operasyon',
+          chips: ['n8n', 'CRM otomasyonu', 'Twenty CRM', 'Günlük satış hattı raporları', 'Entegrasyonlar'],
+        },
+        voice: {
+          title: 'Sesli Yapay Zekâ',
+          description: 'İlk tur işe alım görüşmelerini yürüten sesli ajanlar tasarlarım.',
           where: 'StoA',
-          chips: ['LLM ajanları', 'Sesli yapay zekâ', 'Gizliliği tasarıma katan yapay zekâ puanlaması', 'n8n', 'CRM otomasyonu'],
+          chips: ['Sesli ajanlar', 'Görüşme akışları', 'ElevenLabs', 'Türkçe ve İngilizce', 'KVKK’ya uygun kayıt politikası'],
+        },
+        video: {
+          title: 'Video ve Hareketli Grafik',
+          description: 'Kod ve yapay zekâyla ürün filmleri ve hareketli grafikler üretirim.',
+          where: 'StoA’nın ürün filmleri ve sektörlere özel filmleri',
+          chips: ['Ürün filmleri', 'Hareketli grafikler', 'HTML’den video üretimi', 'Seslendirme', 'Kurgu'],
         },
       },
       toolbox: {
@@ -199,6 +212,7 @@ export const tr = {
     },
     footer: {
       rights: 'Tüm hakları saklıdır.',
+      modelCredits: '3B modeller: Poly Pizza (CC-BY 3.0)',
       social: {
         linkedin: 'LinkedIn profilimi ziyaret et',
         instagram: 'Instagram profilimi ziyaret et',

@@ -1,9 +1,10 @@
 import { useGLTF } from "@react-three/drei";
+import { attachDracoDecoder } from "../draco";
+
+const modelPath = "/models/computer-optimized-transformed.glb";
 
 export function Computer(props) {
-  const { nodes, materials } = useGLTF(
-    "/models/computer-optimized-transformed.glb"
-  );
+  const { nodes, materials } = useGLTF(modelPath, false, true, attachDracoDecoder);
 
   return (
     <group {...props} dispose={null}>
@@ -25,6 +26,6 @@ export function Computer(props) {
   );
 }
 
-useGLTF.preload("/models/computer-optimized-transformed.glb");
+useGLTF.preload(modelPath, false, true, attachDracoDecoder);
 
 export default Computer;

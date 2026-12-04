@@ -6,10 +6,13 @@ import { Room } from "./Room";
 import HeroLights from "./HeroLights";
 import Particles from "./Particles";
 import { Suspense } from "react";
+import { hasWebGL2 } from "../webgl";
 
 const HeroExperience = () => {
   const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
   const isTablet = useMediaQuery({ query: "(max-width: 1024px)" });
+
+  if (!hasWebGL2()) return null;
 
   return (
     <Canvas camera={{ position: [0, 0, 15], fov: 45 }}>

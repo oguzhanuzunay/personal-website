@@ -1,43 +1,76 @@
-import { Center, Environment, Float, OrbitControls, useGLTF } from '@react-three/drei';
-import { Canvas } from '@react-three/fiber';
-import { useEffect } from 'react';
-import { MeshStandardMaterial } from 'three';
+import { Center, useGLTF } from '@react-three/drei';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Suspense, useEffect, useRef, useState } from 'react';
+import { useMediaQuery } from 'react-responsive';
 
-const TechIconCardExperience = ({ model }) => {
-  const { scene } = useGLTF(model.modelPath);
-  const { meshColor } = model;
+import { attachDracoDecoder } from '../draco';
+import { hasWebGL2 } from '../webgl';
 
-  useEffect(() => {
-    if (!meshColor) return;
+const SkillModel = ({ model, reducedMotion }) => {
+  const { scene } = useGLTF(model.modelPath, false, true, attachDracoDecoder);
+  const sway = useRef(null);
 
-    const mesh = scene.getObjectByName('Object_5');
-    const originalMaterial = mesh.material;
-    const material = new MeshStandardMaterial({ color: meshColor });
-    mesh.material = material;
+  useFrame(({ clock }) => {
+    if (reducedMotion) return;
 
-    return () => {
-      mesh.material = originalMaterial;
-      material.dispose();
-    };
-  }, [scene, meshColor]);
+    const phase = clock.elapsedTime * 0.65;
+    sway.current.rotation.x = Math.sin(phase * 0.8) * (Math.PI / 30);
+    sway.current.rotation.y = Math.sin(phase) * (Math.PI / 7.5);
+  });
 
   return (
-    <Canvas>
-      <ambientLight intensity={0.3} />
-      <directionalLight position={[5, 5, 5]} intensity={1} />
-      <spotLight position={[10, 15, 10]} angle={0.3} penumbra={1} intensity={2} />
-      <Environment preset="city" />
+    <group key={reducedMotion} ref={sway}>
+      <Center>
+        <group scale={model.scale} rotation={model.rotation}>
+          <primitive object={scene} />
+        </group>
+      </Center>
+    </group>
+  );
+};
 
-      <Float speed={5.5} rotationIntensity={0.5} floatIntensity={0.9}>
-        <Center>
-          <group scale={model.scale} rotation={model.rotation}>
-            <primitive object={scene} />
-          </group>
-        </Center>
-      </Float>
+const SkillCanvas = ({ model }) => {
+  const reducedMotion = useMediaQuery({ query: '(prefers-reduced-motion: reduce)' });
 
-      <OrbitControls enableZoom={false} />
+  return (
+    <Canvas
+      orthographic
+      camera={{ position: [0, 0, 6], zoom: 50 }}
+      dpr={[1, 1.5]}
+      frameloop={reducedMotion ? 'demand' : 'always'}
+    >
+      <hemisphereLight args={['#f5f8ff', '#b6b9c9', 1.6]} />
+      <directionalLight position={[3, 5, 6]} intensity={3} />
+      <directionalLight position={[-4, 2, 2]} intensity={1.4} />
+      <Suspense fallback={null}>
+        <SkillModel model={model} reducedMotion={reducedMotion} />
+      </Suspense>
     </Canvas>
+  );
+};
+
+const TechIconCardExperience = ({ model }) => {
+  const iconRef = useRef(null);
+  const [isNear, setIsNear] = useState(false);
+
+  useEffect(() => {
+    if (!window.IntersectionObserver || !hasWebGL2()) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        useGLTF.preload(model.modelPath, false, true, attachDracoDecoder);
+      }
+      setIsNear(entry.isIntersecting);
+    }, { rootMargin: '180px 0px' });
+
+    observer.observe(iconRef.current);
+    return () => observer.disconnect();
+  }, [model.modelPath]);
+
+  return (
+    <div ref={iconRef} className="tech-icon-wrapper" aria-hidden="true">
+      {isNear && <SkillCanvas model={model} />}
+    </div>
   );
 };
 

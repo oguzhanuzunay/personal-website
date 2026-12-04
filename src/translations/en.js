@@ -12,15 +12,16 @@ export const en = {
       ideas: 'Ideas',
       products: 'Products',
       funnels: 'Funnels',
-      code: 'Code',
+      agents: 'AI Agents',
+      films: 'Films',
     },
     hero: {
       title: {
-        first: 'Product Manager',
-        second: 'for the Web',
+        first: 'Co-founder',
+        second: 'Product Builder',
       },
       description:
-        'I’m an Istanbul-based product manager and co-founder with frontend roots, turning ideas into web and AI products that ship.',
+        'I’m a co-founder and product builder in Istanbul with roots in frontend engineering. I take products from idea to launch with a growth and marketing mindset and work hands-on with AI agents every day.',
       cta: 'See My Work',
     },
     counter: {
@@ -126,44 +127,56 @@ export const en = {
     },
     techStack: {
       title: 'Core Skills',
-      subtitle: 'What I bring to a product team',
+      subtitle: 'From idea to launch',
       whereLabel: 'Where:',
       skills: {
         product: {
-          title: 'Product Strategy & Roadmap',
-          description: 'Turn company goals into a prioritised roadmap and a backlog the team can ship.',
+          title: 'Product Management',
+          description: 'Turn goals into a prioritised roadmap and a backlog the team can ship.',
           where: 'StoA, co-founder & product lead',
-          chips: ['Product vision', 'Roadmap', 'Backlog prioritisation', 'Product briefs', 'User stories', 'Acceptance criteria'],
-        },
-        growth: {
-          title: 'Growth & Conversion',
-          description: 'Find where users drop off and redesign the flow that loses them.',
-          where: 'StoA pricing and onboarding, Insider personalised campaigns, Red Queen e-commerce',
-          chips: ['Conversion funnels', 'Onboarding', 'Pricing & packaging', 'Personalisation', 'Remarketing', 'Conversion rate optimisation'],
-        },
-        ux: {
-          title: 'UX & UI Craft',
-          description: 'Conversion-focused UX with pixel-level attention to detail.',
-          where: '5+ years building web interfaces',
-          chips: ['Conversion-focused UX', 'Landing pages', 'Responsive UI', 'Design reviews', 'UX audits'],
+          chips: ['Product vision', 'Roadmap', 'Backlog prioritisation', 'User stories', 'Acceptance criteria', 'Agile / Scrum', 'Release management'],
         },
         frontend: {
-          title: 'Web Engineering',
-          description: "Speak the developers' language and unblock technical decisions.",
-          where: 'Insider, Dizayn Group, Model ERP',
-          chips: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'REST APIs', 'SDLC'],
+          title: 'Frontend Engineering',
+          description: "Build fast, responsive web products and speak the developers' language.",
+          where: 'Insider, Dizayn Group, Model ERP, StoA',
+          chips: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Three.js', 'REST APIs'],
         },
-        delivery: {
-          title: 'Delivery & Release',
-          description: 'Small, frequent releases, shipped in days rather than weeks.',
-          where: 'StoA release flow, Insider documentation for global teams',
-          chips: ['Agile / Scrum', 'Pull request flow', 'UAT', 'Release management', 'Git / GitHub', 'Technical documentation'],
+        design: {
+          title: 'UX & UI Design',
+          description: 'Conversion-focused interfaces with pixel-level attention to detail.',
+          where: '5+ years building web interfaces',
+          chips: ['Conversion-focused UX', 'Landing pages', 'Responsive UI', 'Design systems', 'UX audits'],
+        },
+        growth: {
+          title: 'Growth & Marketing',
+          description: 'Find where users drop off and redesign the flow that loses them.',
+          where: 'StoA pricing and onboarding, Insider personalised campaigns, Red Queen e-commerce',
+          chips: ['Conversion funnels', 'Onboarding', 'Pricing & packaging', 'Personalisation', 'Remarketing', 'Neuromarketing', 'Digital marketing'],
         },
         ai: {
-          title: 'AI Products & Automation',
-          description: 'Build AI into the product and into the operation around it.',
+          title: 'AI Agents',
+          description: 'Run daily product, content and sales work with orchestrated AI agents.',
+          where: 'StoA and Future Autonoms',
+          chips: ['LLM agents', 'Multi-model orchestration', 'Claude', 'Codex', 'Gemini', 'Context engineering', 'AI scoring with privacy by design'],
+        },
+        automation: {
+          title: 'Automation',
+          description: 'Connect tools so routine work runs on its own.',
+          where: 'Future Autonoms sales and operations',
+          chips: ['n8n', 'CRM automation', 'Twenty CRM', 'Daily pipeline reports', 'Integrations'],
+        },
+        voice: {
+          title: 'Voice AI',
+          description: 'Design voice agents that run first-round screening calls.',
           where: 'StoA',
-          chips: ['LLM agents', 'Voice AI', 'AI scoring with privacy by design', 'n8n', 'CRM automation'],
+          chips: ['Voice agents', 'Call flows', 'ElevenLabs', 'Turkish & English', 'KVKK-compliant recording policy'],
+        },
+        video: {
+          title: 'Video & Motion',
+          description: 'Produce product films and motion graphics with code and AI.',
+          where: 'StoA product and sector films',
+          chips: ['Product films', 'Motion graphics', 'HTML-to-video', 'Voiceover', 'Editing'],
         },
       },
       toolbox: {
@@ -199,6 +212,7 @@ export const en = {
     },
     footer: {
       rights: 'All rights reserved.',
+      modelCredits: '3D models: Poly Pizza (CC-BY 3.0)',
       social: {
         linkedin: 'Visit my LinkedIn profile',
         instagram: 'Visit my Instagram profile',

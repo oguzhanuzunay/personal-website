@@ -2,8 +2,11 @@ import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 
 import Computer from "./Computer";
+import { hasWebGL2 } from "../webgl";
 
 const ContactExperience = () => {
+  if (!hasWebGL2()) return null;
+
   return (
     <Canvas shadows camera={{ position: [0, 3, 7], fov: 45 }}>
       <ambientLight intensity={0.5} color="#fff4e6" />
