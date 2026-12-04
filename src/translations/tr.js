@@ -184,6 +184,23 @@ export const tr = {
         chips: ['GitHub', 'Vercel', 'Cloudflare', 'Notion', 'Confluence', 'n8n', 'Twenty CRM', 'Claude', 'Codex', 'Gemini', 'ElevenLabs'],
       },
     },
+    skillDemos: {
+      product: {
+        backlog: 'İş Listesi',
+        shipping: 'Yayına Hazır',
+        onboarding: 'İlk kullanım',
+        pricing: 'Fiyat sayfası',
+        settings: 'Ayar ekranı',
+        bugs: 'Hata düzeltme',
+      },
+      frontend: { button: 'Hemen başla' },
+      design: { title: 'Saha Notları', subtitle: 'Yeni bir bakış', button: 'Keşfet', spacing: '8px' },
+      growth: { visit: 'Ziyaret', signup: 'Kayıt', onboarding: 'İlk kullanım', paid: 'Ücretli' },
+      ai: { chief: 'Şef', working: 'Çalışıyor', done: 'Tamam' },
+      automation: { trigger: 'Tetikleyici', crm: 'CRM', report: 'Rapor', sent: 'Günlük rapor gönderildi' },
+      voice: { live: 'Canlı', caption: 'Merhaba, kısa bir ön görüşme yapalım mı?' },
+      video: { idea: 'Fikir', build: 'Geliştir', launch: 'Yayınla' },
+    },
     contact: {
       title: 'İletişim',
       form: {
@@ -212,7 +229,6 @@ export const tr = {
     },
     footer: {
       rights: 'Tüm hakları saklıdır.',
-      modelCredits: '3B modeller: Poly Pizza (CC-BY 3.0)',
       social: {
         linkedin: 'LinkedIn profilimi ziyaret et',
         instagram: 'Instagram profilimi ziyaret et',

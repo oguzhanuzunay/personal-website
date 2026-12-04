@@ -5,10 +5,28 @@ import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import TitleHeader from '../components/TitleHeader';
-import TechIconCardExperience from '../components/models/tech_logos/TechIconCardExperience';
-import { skillModels } from '../constants';
+import AiDemo from '../components/skill-demos/AiDemo';
+import AutomationDemo from '../components/skill-demos/AutomationDemo';
+import DesignDemo from '../components/skill-demos/DesignDemo';
+import FrontendDemo from '../components/skill-demos/FrontendDemo';
+import GrowthDemo from '../components/skill-demos/GrowthDemo';
+import ProductDemo from '../components/skill-demos/ProductDemo';
+import VideoDemo from '../components/skill-demos/VideoDemo';
+import VoiceDemo from '../components/skill-demos/VoiceDemo';
+import { skillDemoKeys } from '../constants';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const skillDemos = {
+  product: ProductDemo,
+  frontend: FrontendDemo,
+  design: DesignDemo,
+  growth: GrowthDemo,
+  ai: AiDemo,
+  automation: AutomationDemo,
+  voice: VoiceDemo,
+  video: VideoDemo,
+};
 
 const ChipList = ({ items }) => (
   <ul className="flex min-w-0 flex-wrap gap-2">
@@ -48,12 +66,13 @@ const TechStack = () => {
         <TitleHeader title={title} />
         <p className="mt-3 text-center text-base text-white-50">{subtitle}</p>
         <div className="tech-grid">
-          {Object.entries(skillModels).map(([key, model]) => {
+          {skillDemoKeys.map((key) => {
             const skill = skills[key];
+            const Demo = skillDemos[key];
 
             return (
               <article key={key} className="card-border tech-card">
-                <TechIconCardExperience model={model} />
+                <Demo />
                 <h3 className="text-lg leading-6 font-semibold">{skill.title}</h3>
                 <p className="mt-3 text-base leading-6 text-white-50">{skill.description}</p>
                 <p className="mt-3 text-sm leading-5 text-blue-50">

@@ -184,6 +184,23 @@ export const en = {
         chips: ['GitHub', 'Vercel', 'Cloudflare', 'Notion', 'Confluence', 'n8n', 'Twenty CRM', 'Claude', 'Codex', 'Gemini', 'ElevenLabs'],
       },
     },
+    skillDemos: {
+      product: {
+        backlog: 'Backlog',
+        shipping: 'Shipping',
+        onboarding: 'Onboarding',
+        pricing: 'Pricing page',
+        settings: 'Settings UX',
+        bugs: 'Bug fixes',
+      },
+      frontend: { button: 'Get started' },
+      design: { title: 'Field Notes', subtitle: 'A fresh perspective', button: 'Explore', spacing: '8px' },
+      growth: { visit: 'Visit', signup: 'Sign up', onboarding: 'Onboarding', paid: 'Paid' },
+      ai: { chief: 'Chief', working: 'Working', done: 'Done' },
+      automation: { trigger: 'Trigger', crm: 'CRM', report: 'Report', sent: 'Daily report sent' },
+      voice: { live: 'Live', caption: 'Hi, shall we do a quick screening call?' },
+      video: { idea: 'Idea', build: 'Build', launch: 'Launch' },
+    },
     contact: {
       title: 'Get in Touch',
       form: {
@@ -212,7 +229,6 @@ export const en = {
     },
     footer: {
       rights: 'All rights reserved.',
-      modelCredits: '3D models: Poly Pizza (CC-BY 3.0)',
       social: {
         linkedin: 'Visit my LinkedIn profile',
         instagram: 'Visit my Instagram profile',

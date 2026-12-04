@@ -16,51 +16,16 @@ const getWords = (t) => {
   return [...words, ...words];
 };
 
-const skillModels = {
-  product: {
-    modelPath: '/models/skills/product.glb',
-    scale: 3.85,
-    rotation: [0, -Math.PI / 2, 0],
-    credit: { title: 'compass', creator: 'Chase Lortie', url: 'https://poly.pizza/m/0_8Fl9uTtY2' },
-  },
-  frontend: {
-    modelPath: '/models/react_logo-transformed.glb',
-    scale: 0.5,
-  },
-  design: {
-    modelPath: '/models/skills/design.glb',
-    scale: 0.127,
-    rotation: [0, -Math.PI / 2, 0],
-    credit: { title: 'Paint palette', creator: 'jeremy', url: 'https://poly.pizza/m/94Eii6n3_fI' },
-  },
-  growth: {
-    modelPath: '/models/skills/growth.glb',
-    scale: 0.202,
-    credit: { title: 'Rocketship', creator: 'jeremy', url: 'https://poly.pizza/m/ah8WSBbizA6' },
-  },
-  ai: {
-    modelPath: '/models/skills/ai.glb',
-    scale: 0.069,
-    credit: { title: 'Robot', creator: 'jeremy', url: 'https://poly.pizza/m/avY4wqUiyaw' },
-  },
-  automation: {
-    modelPath: '/models/n8n-transformed.glb',
-    scale: 0.96,
-    rotation: [Math.PI / 2, 0, 0],
-  },
-  voice: {
-    modelPath: '/models/skills/voice.glb',
-    scale: 0.18,
-    rotation: [0, 0, 0.3],
-    credit: { title: 'Microphone', creator: 'Poly by Google', url: 'https://poly.pizza/m/bD-LseANe2b' },
-  },
-  video: {
-    modelPath: '/models/skills/video.glb',
-    scale: 0.47,
-    rotation: [0, Math.PI / 2, 0],
-    credit: { title: 'Video Camera', creator: 'dook', url: 'https://poly.pizza/m/7IV9LlcdNB' },
-  },
-};
+const skillDemoKeys = [
+  'product',
+  'frontend',
+  'design',
+  'growth',
+  'ai',
+  'automation',
+  'voice',
+  'video',
+];
 
 const counterItems = [
   { key: 'web', value: 5, suffix: '+' },
@@ -136,6 +101,6 @@ export {
   getWords,
   navLinks,
   projects,
-  skillModels,
+  skillDemoKeys,
   socialImgs,
 };
