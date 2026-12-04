@@ -126,8 +126,10 @@ export const en = {
       },
     },
     techStack: {
-      title: 'Core Skills',
-      subtitle: 'From idea to launch',
+      overline: 'Core Skills',
+      title: 'From idea to launch.',
+      subtitle: 'Eight skills I use every week to take products from a rough idea to something people use.',
+      pipeline: ['Idea', 'Design', 'Build', 'Grow', 'Automate', 'Launch'],
       whereLabel: 'Where:',
       skills: {
         product: {

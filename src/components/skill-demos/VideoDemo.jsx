@@ -14,7 +14,7 @@ function animate(timeline, select) {
     .set(frames[0], { autoAlpha: 1 }, 0)
     .set(highlights, { autoAlpha: 0 }, 0)
     .set(highlights[0], { autoAlpha: 1 }, 0)
-    .set(head, { xPercent: 0 }, 0)
+    .set(head, { x: 0, xPercent: 0 }, 0)
     .to(head, { xPercent: 100, ease: 'none', duration: 4.74 }, 0.58);
 
   [2.16, 3.74].forEach((cut, index) => {

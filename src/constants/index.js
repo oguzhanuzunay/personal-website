@@ -16,16 +16,29 @@ const getWords = (t) => {
   return [...words, ...words];
 };
 
-const skillDemoKeys = [
-  'product',
-  'frontend',
-  'design',
-  'growth',
-  'ai',
-  'automation',
-  'voice',
-  'video',
+const skillCards = [
+  { key: 'product', accent: '#8b5cf6', wide: true },
+  { key: 'frontend', accent: '#38bdf8' },
+  { key: 'design', accent: '#f472b6' },
+  { key: 'growth', accent: '#f59e0b' },
+  { key: 'ai', accent: '#34d399', wide: true },
+  { key: 'voice', accent: '#22d3ee' },
+  { key: 'automation', accent: '#fb7185', wide: true },
+  { key: 'video', accent: '#a78bfa', wide: true },
 ];
+
+const toolboxIcons = {
+  GitHub: 'github',
+  Vercel: 'vercel',
+  Cloudflare: 'cloudflare',
+  Notion: 'notion',
+  Confluence: 'confluence',
+  n8n: 'n8n',
+  Claude: 'claude',
+  Codex: 'openai',
+  Gemini: 'googlegemini',
+  ElevenLabs: 'elevenlabs',
+};
 
 const counterItems = [
   { key: 'web', value: 5, suffix: '+' },
@@ -109,6 +122,7 @@ export {
   getWords,
   navLinks,
   projects,
-  skillDemoKeys,
+  skillCards,
   socialImgs,
+  toolboxIcons,
 };

@@ -126,8 +126,10 @@ export const tr = {
       },
     },
     techStack: {
-      title: 'Temel Yetkinlikler',
-      subtitle: 'Fikirden lansmana',
+      overline: 'Temel Yetkinlikler',
+      title: 'Fikirden lansmana.',
+      subtitle: 'Bir fikri insanların kullandığı bir ürüne dönüştürmek için her hafta bu sekiz yetkinliği kullanıyorum.',
+      pipeline: ['Fikir', 'Tasarım', 'Geliştirme', 'Büyüme', 'Otomasyon', 'Lansman'],
       whereLabel: 'Nerede:',
       skills: {
         product: {

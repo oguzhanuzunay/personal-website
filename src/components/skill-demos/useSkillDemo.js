@@ -25,16 +25,22 @@ export default function useSkillDemo(animate, contentKey) {
 
       let inView = false;
       const syncPlayback = () => timeline.paused(!inView || document.hidden);
+      const replay = () => {
+        timeline.totalTime(0);
+        syncPlayback();
+      };
       const observer = new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting && entry.intersectionRatio > 0;
         syncPlayback();
       });
 
       observer.observe(card);
+      card.addEventListener('skill-demo:replay', replay);
       document.addEventListener('visibilitychange', syncPlayback);
 
       return () => {
         observer.disconnect();
+        card.removeEventListener('skill-demo:replay', replay);
         document.removeEventListener('visibilitychange', syncPlayback);
       };
     });
