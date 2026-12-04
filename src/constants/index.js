@@ -62,7 +62,11 @@ const abilities = [
 ];
 
 const expCards = [
-  { key: 'futureAutonoms', initials: 'FA' },
+  {
+    key: 'futureAutonoms',
+    imgPath: '/images/exp-future-autonoms.png',
+    logoPath: '/images/logo-future-autonoms.png',
+  },
   {
     key: 'dizaynGroup',
     imgPath: '/images/exp1.png',
@@ -78,7 +82,11 @@ const expCards = [
     imgPath: '/images/exp3.png',
     logoPath: '/images/logo3.png',
   },
-  { key: 'modelErp', initials: 'ME' },
+  {
+    key: 'modelErp',
+    imgPath: '/images/exp-model-erp.png',
+    logoPath: '/images/logo-model-erp.png',
+  },
 ];
 
 const socialImgs = [
