@@ -49,40 +49,6 @@ const abilities = [
   { key: 'interface', imgPath: '/images/chat.png' },
 ];
 
-const techStackIcons = [
-  {
-    key: 'product',
-    modelPath: '/models/next-transformed.glb',
-    scale: 1.5,
-    rotation: [1.2, -Math.PI / 10, 0],
-  },
-  {
-    key: 'growth',
-    modelPath: '/models/three.js-transformed.glb',
-    scale: 0.05,
-    rotation: [0, 0, 0],
-    meshColor: 'white',
-  },
-  {
-    key: 'frontend',
-    modelPath: '/models/react_logo-transformed.glb',
-    scale: 1,
-    rotation: [0, 0.3, 0],
-  },
-  {
-    key: 'ai',
-    modelPath: '/models/n8n-transformed.glb',
-    scale: 1,
-    rotation: [0, -Math.PI / 3, 5],
-  },
-  {
-    key: 'delivery',
-    modelPath: '/models/git-svg-transformed.glb',
-    scale: 0.035,
-    rotation: [0, 0, 0],
-  },
-];
-
 const expCards = [
   { key: 'futureAutonoms', initials: 'FA' },
   {
@@ -124,5 +90,4 @@ export {
   navLinks,
   projects,
   socialImgs,
-  techStackIcons,
 };

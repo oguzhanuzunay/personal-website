@@ -125,28 +125,50 @@ export const tr = {
       },
     },
     techStack: {
-      title: 'Yetkinliklerim',
+      title: 'Temel Yetkinlikler',
+      subtitle: 'Bir ürün ekibine kattıklarım',
+      whereLabel: 'Nerede:',
       skills: {
         product: {
-          title: 'Ürün Yönetimi',
-          description: 'Yol haritası, iş listesi, gereksinimler',
+          title: 'Ürün Stratejisi ve Yol Haritası',
+          description: 'Şirket hedeflerini önceliklendirilmiş bir yol haritasına ve ekibin hayata geçirebileceği bir iş listesine dönüştürürüm.',
+          where: 'StoA, kurucu ortak ve ürün lideri',
+          chips: ['Ürün vizyonu', 'Yol haritası', 'İş listesi önceliklendirme', 'Ürün özetleri', 'Kullanıcı hikâyeleri', 'Kabul kriterleri'],
         },
         growth: {
           title: 'Büyüme ve Dönüşüm',
-          description: 'Dönüşüm akışları, kullanıcı başlangıcı, fiyatlandırma',
+          description: 'Kullanıcıların hangi adımda ayrıldığını tespit eder, onları kaybettiğimiz akışı yeniden tasarlarım.',
+          where: 'StoA’da fiyatlandırma ve ilk kullanım akışı, Insider’da kişiselleştirilmiş kampanyalar, Red Queen’de e-ticaret',
+          chips: ['Dönüşüm hunileri', 'İlk kullanım akışı', 'Fiyatlandırma ve paketleme', 'Kişiselleştirme', 'Yeniden pazarlama', 'Dönüşüm oranı optimizasyonu'],
+        },
+        ux: {
+          title: 'UX ve Arayüz Ustalığı',
+          description: 'Dönüşüm odaklı kullanıcı deneyimlerini piksel düzeyinde özenle tasarlarım.',
+          where: 'Web arayüzü geliştirmede 5 yılı aşkın deneyim',
+          chips: ['Dönüşüm odaklı UX', 'Açılış sayfaları', 'Duyarlı arayüzler', 'Tasarım incelemeleri', 'UX denetimleri'],
         },
         frontend: {
-          title: 'Frontend Geliştirme',
-          description: 'React, Next.js, TypeScript',
-        },
-        ai: {
-          title: 'Yapay Zekâ Ajanları ve Otomasyon',
-          description: 'LLM ajanları, n8n, sesli yapay zekâ',
+          title: 'Web Mühendisliği',
+          description: 'Geliştiricilerle aynı dili konuşur, teknik kararların önündeki engelleri kaldırırım.',
+          where: 'Insider, Dizayn Group, Model ERP',
+          chips: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'REST API’leri', 'SDLC'],
         },
         delivery: {
-          title: 'Sürüm Yönetimi',
-          description: 'Git, pull request, kullanıcı kabul testi, Scrum',
+          title: 'Teslimat ve Yayın',
+          description: 'Küçük sürümleri sık aralıklarla, günler içinde yayına alırım.',
+          where: 'StoA’da sürüm akışı, Insider’da global ekipler için dokümantasyon',
+          chips: ['Agile / Scrum', 'Pull request akışı', 'UAT', 'Sürüm yönetimi', 'Git / GitHub', 'Teknik dokümantasyon'],
         },
+        ai: {
+          title: 'Yapay Zekâ Ürünleri ve Otomasyon',
+          description: 'Yapay zekâyı hem ürüne hem de ürünü destekleyen iş süreçlerine entegre ederim.',
+          where: 'StoA',
+          chips: ['LLM ajanları', 'Sesli yapay zekâ', 'Gizliliği tasarıma katan yapay zekâ puanlaması', 'n8n', 'CRM otomasyonu'],
+        },
+      },
+      toolbox: {
+        title: 'Araç Kutusu',
+        chips: ['GitHub', 'Vercel', 'Cloudflare', 'Notion', 'Confluence', 'n8n', 'Twenty CRM', 'Claude', 'Codex', 'Gemini', 'ElevenLabs'],
       },
     },
     contact: {

@@ -125,28 +125,50 @@ export const en = {
       },
     },
     techStack: {
-      title: 'What I Bring',
+      title: 'Core Skills',
+      subtitle: 'What I bring to a product team',
+      whereLabel: 'Where:',
       skills: {
         product: {
-          title: 'Product Management',
-          description: 'Roadmaps, backlogs, requirements',
+          title: 'Product Strategy & Roadmap',
+          description: 'Turn company goals into a prioritised roadmap and a backlog the team can ship.',
+          where: 'StoA, co-founder & product lead',
+          chips: ['Product vision', 'Roadmap', 'Backlog prioritisation', 'Product briefs', 'User stories', 'Acceptance criteria'],
         },
         growth: {
           title: 'Growth & Conversion',
-          description: 'Funnels, onboarding, pricing',
+          description: 'Find where users drop off and redesign the flow that loses them.',
+          where: 'StoA pricing and onboarding, Insider personalised campaigns, Red Queen e-commerce',
+          chips: ['Conversion funnels', 'Onboarding', 'Pricing & packaging', 'Personalisation', 'Remarketing', 'Conversion rate optimisation'],
+        },
+        ux: {
+          title: 'UX & UI Craft',
+          description: 'Conversion-focused UX with pixel-level attention to detail.',
+          where: '5+ years building web interfaces',
+          chips: ['Conversion-focused UX', 'Landing pages', 'Responsive UI', 'Design reviews', 'UX audits'],
         },
         frontend: {
-          title: 'Frontend Engineering',
-          description: 'React, Next.js, TypeScript',
-        },
-        ai: {
-          title: 'AI Agents & Automation',
-          description: 'LLM agents, n8n, voice AI',
+          title: 'Web Engineering',
+          description: "Speak the developers' language and unblock technical decisions.",
+          where: 'Insider, Dizayn Group, Model ERP',
+          chips: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'REST APIs', 'SDLC'],
         },
         delivery: {
-          title: 'Release & Delivery',
-          description: 'Git, pull requests, UAT, Scrum',
+          title: 'Delivery & Release',
+          description: 'Small, frequent releases, shipped in days rather than weeks.',
+          where: 'StoA release flow, Insider documentation for global teams',
+          chips: ['Agile / Scrum', 'Pull request flow', 'UAT', 'Release management', 'Git / GitHub', 'Technical documentation'],
         },
+        ai: {
+          title: 'AI Products & Automation',
+          description: 'Build AI into the product and into the operation around it.',
+          where: 'StoA',
+          chips: ['LLM agents', 'Voice AI', 'AI scoring with privacy by design', 'n8n', 'CRM automation'],
+        },
+      },
+      toolbox: {
+        title: 'Toolbox',
+        chips: ['GitHub', 'Vercel', 'Cloudflare', 'Notion', 'Confluence', 'n8n', 'Twenty CRM', 'Claude', 'Codex', 'Gemini', 'ElevenLabs'],
       },
     },
     contact: {
