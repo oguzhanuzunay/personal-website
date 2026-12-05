@@ -60,7 +60,7 @@ export default function AiDemo() {
 
   return (
     <div ref={ref} className="skill-demo ai-demo" aria-hidden="true">
-      <svg viewBox="0 0 236 146">
+      <svg viewBox="0 0 236 146" preserveAspectRatio="xMidYMid meet">
         {agents.map(({ name, path }) => <path key={name} className="ai-path" d={path} />)}
         <rect className="ai-chief" x="73" y="13" width="90" height="45" rx="10" />
         <text className="ai-chief-label" x="118" y="31">{copy.chief}</text>

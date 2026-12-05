@@ -4,7 +4,6 @@ import useSkillDemo from './useSkillDemo';
 
 const tickets = ['onboarding', 'pricing', 'settings', 'bugs'];
 const startingSlots = { onboarding: 2, pricing: 0, settings: 3, bugs: 1 };
-const slotHeight = 25;
 
 function animate(timeline, select) {
   const items = select('.product-ticket');
@@ -13,14 +12,14 @@ function animate(timeline, select) {
   const shipping = select('.product-shipping');
 
   timeline
-    .set(items, { y: (index) => (startingSlots[tickets[index]] - Math.max(0, index - 1)) * slotHeight }, 0)
+    .set(items, { yPercent: (index) => (startingSlots[tickets[index]] - Math.max(0, index - 1)) * 100 }, 0)
     .set(first, { xPercent: -100 }, 0)
     .set(check, { autoAlpha: 0, scale: 0.55 }, 0)
     .set(shipping, { opacity: 0.7 }, 0)
-    .to(first, { y: 0, duration: 0.62 }, 0.85)
-    .to(backlog, { y: slotHeight, duration: 0.64, stagger: 0.1 }, 0.92)
+    .to(first, { yPercent: 0, duration: 0.62 }, 0.85)
+    .to(backlog, { yPercent: 100, duration: 0.64, stagger: 0.1 }, 0.92)
     .to(first, { xPercent: 0, duration: 0.82 }, 2.65)
-    .to(backlog, { y: 0, duration: 0.62, stagger: 0.1 }, 2.9)
+    .to(backlog, { yPercent: 0, duration: 0.62, stagger: 0.1 }, 2.9)
     .to(check, { autoAlpha: 1, scale: 1, duration: 0.28, ease: 'back.out(1.5)' }, 3.47)
     .to(shipping, { opacity: 1, duration: 0.35 }, 3.48)
     .set(check, { scale: 1 }, 5.4);

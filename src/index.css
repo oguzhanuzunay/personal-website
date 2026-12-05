@@ -838,8 +838,10 @@ section {
     column-gap: 24px;
   }
   .tech-card-wide .tech-demo-stage {
-    height: min(100%, 256px);
+    container-type: size;
+    height: auto;
     min-height: 220px;
+    align-self: stretch;
   }
   .tech-card-wide h3 { font-size: 26px; }
 }
@@ -879,6 +881,8 @@ section {
 }
 
 .product-board {
+  --product-slot-height: 25px;
+  --product-ticket-top: 29px;
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -901,9 +905,10 @@ section {
 
 .product-ticket {
   position: absolute;
-  top: calc(29px + var(--slot) * 25px);
+  top: calc(var(--product-ticket-top) + var(--slot) * var(--product-slot-height));
   left: 0;
   width: 50%;
+  height: var(--product-slot-height);
   padding: 0 6px;
 }
 
@@ -914,7 +919,7 @@ section {
 
 .product-ticket-face {
   display: flex;
-  height: 22px;
+  height: calc(100% - 3px);
   align-items: center;
   gap: 4px;
   padding-inline: 5px;
@@ -1564,6 +1569,68 @@ section {
   border-radius: 1px;
   background: #f2f2fa;
   content: '';
+}
+
+@media (min-width: 1280px) {
+  .tech-card-wide .skill-demo { width: 100%; }
+
+  .tech-card-wide .product-demo {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .tech-card-wide .product-board {
+    --product-slot-height: 43px;
+    --product-ticket-top: 32px;
+    height: 100%;
+  }
+
+  .tech-card-wide .product-lane { padding: 9px 8px; }
+  .tech-card-wide .product-ticket-face {
+    height: calc(100% - 5px);
+    padding-inline: 7px;
+  }
+
+  .tech-card-wide .product-ticket-check { width: 16px; }
+
+  .tech-card-wide .ai-demo > svg {
+    height: 82cqh;
+    max-width: none;
+  }
+
+  .tech-card-wide .ai-demo text { font-size: clamp(13px, calc(20.5px - 2.4cqw), 14px); }
+
+  .tech-card-wide .automation-demo {
+    align-content: stretch;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 16px 12px;
+    font-size: 14px;
+  }
+
+  .tech-card-wide .automation-node {
+    --node-size: clamp(44px, 18cqw, 56px);
+    gap: 8px;
+  }
+
+  .tech-card-wide .automation-icon svg { width: 24px; }
+  .tech-card-wide .automation-toast {
+    justify-self: stretch;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 8px;
+  }
+
+  .tech-card-wide .automation-toast svg { width: 18px; }
+
+  .tech-card-wide .video-demo {
+    grid-template-rows: minmax(0, 1fr) 62px;
+    gap: 9px;
+  }
+
+  .tech-card-wide .video-frame strong { font-size: clamp(32px, 13cqw, 44px); }
+  .tech-card-wide .video-edit { grid-template-columns: 20px minmax(0, 1fr); }
+  .tech-card-wide .video-track-icons svg { width: 16px; }
 }
 
 @media (max-width: 359px) {
