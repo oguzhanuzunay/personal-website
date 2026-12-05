@@ -5,6 +5,7 @@ export const tr = {
       experience: 'Deneyim',
       skills: 'Yetkinlikler',
       contact: 'İletişim',
+      cv: 'CV',
       openMenu: 'Menüyü aç',
       closeMenu: 'Menüyü kapat',
     },
@@ -23,6 +24,7 @@ export const tr = {
       description:
         'İstanbul’da yaşayan, frontend kökenli bir kurucu ortak ve ürün geliştiriciyim. Büyüme ve pazarlama odağıyla ürünleri fikirden lansmana taşır, her gün yapay zekâ ajanlarıyla çalışırım.',
       cta: 'Çalışmalarımı Gör',
+      downloadCv: "CV'yi indir",
     },
     counter: {
       web: 'Yıldır web için ürün geliştiriyorum (2021’den beri)',
@@ -75,6 +77,19 @@ export const tr = {
       subtitle: 'StoA’da ürün liderliğinden önce frontend geliştirme ve e-ticaret alanlarında çalıştım.',
       now: 'Şimdi',
       location: 'İstanbul',
+      education: {
+        title: 'Eğitim',
+        university: 'İstanbul Aydın Üniversitesi',
+        degree: 'Yazılım Mühendisliği Lisans',
+        date: '2016 - 2021',
+      },
+      languages: {
+        title: 'Diller',
+        english: 'İngilizce',
+        englishLevel: 'akıcı, profesyonel',
+        turkish: 'Türkçe',
+        turkishLevel: 'ana dil',
+      },
       positions: {
         futureAutonoms: {
           company: 'Future Autonoms (StoA)',
@@ -231,6 +246,14 @@ export const tr = {
       overline: 'İletişim',
       title: 'Birlikte bir şey kuralım.',
       subtitle: 'Üzerinde çalıştığınız işi veya konuşmak istediğiniz konuyu anlatın.',
+      direct: {
+        email: 'E-posta',
+        linkedin: 'LinkedIn',
+        github: 'GitHub',
+        copyEmail: 'E-posta adresini kopyala',
+        copied: 'Kopyalandı',
+        copyFailed: 'E-posta adresi kopyalanamadı',
+      },
       form: {
         name: {
           label: 'Adınız',
@@ -260,6 +283,8 @@ export const tr = {
       social: {
         linkedin: 'LinkedIn profilimi ziyaret et',
         instagram: 'Instagram profilimi ziyaret et',
+        github: 'GitHub profilimi ziyaret et',
+        email: 'Bana e-posta gönder',
       },
     },
   },

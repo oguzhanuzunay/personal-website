@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 
-import { navLinks } from '../constants';
+import { cvPath, navLinks } from '../constants';
 
 const NavBar = () => {
   // track if the user has scrolled down the page
@@ -120,15 +120,12 @@ const NavBar = () => {
           </ul>
         </nav>
 
-        {/* Contact Button - Desktop */}
-        <a
-          href="#contact"
-          className="contact-btn group hidden md:block"
-        >
-          <div className="inner">
-            <span>{t('nav.contact')}</span>
-          </div>
-        </a>
+        <div className="nav-actions hidden md:flex">
+          <a href={cvPath} className="nav-cv-link" download target="_blank" rel="noopener noreferrer" aria-label={t('hero.downloadCv')}>
+            {t('nav.cv')}
+          </a>
+          <a href="#contact" className="contact-btn">{t('nav.contact')}</a>
+        </div>
 
         {/* Mobile Navigation */}
         <div
@@ -189,13 +186,25 @@ const NavBar = () => {
                     </button>
                   </div>
                 </li>
-                <li className="mt-4">
+                <li className="nav-actions mt-4 flex">
                   <a
                     href="#contact"
                     className="inline-block px-6 py-3 bg-white text-black rounded"
                     onClick={handleNavClick}
                   >
                     {t('nav.contact')}
+                  </a>
+                  <a
+                    href={cvPath}
+                    className="nav-cv-link"
+                    download
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t('hero.downloadCv')}
+                    onClick={handleNavClick}
+                  >
+                    {t('nav.cv')}
+                    <img src="/images/download.svg" alt="" width="16" height="16" />
                   </a>
                 </li>
               </ul>

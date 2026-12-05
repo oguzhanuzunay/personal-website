@@ -16,11 +16,11 @@ const Footer = () => {
             <li key={name}>
               <a
                 href={url}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={name === 'email' ? undefined : '_blank'}
+                rel={name === 'email' ? undefined : 'noopener noreferrer'}
                 aria-label={t(`footer.social.${name}`)}
               >
-                <img src={imgPath} alt="" width="20" height="20" />
+                <img src={imgPath} alt="" width="20" height="20" className={name === 'github' ? 'icon-on-dark' : undefined} />
               </a>
             </li>
           ))}

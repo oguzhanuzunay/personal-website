@@ -5,6 +5,7 @@ export const en = {
       experience: 'Experience',
       skills: 'Skills',
       contact: 'Contact',
+      cv: 'CV',
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
     },
@@ -23,6 +24,7 @@ export const en = {
       description:
         'I’m a co-founder and product builder in Istanbul with roots in frontend engineering. I take products from idea to launch with a growth and marketing mindset and work hands-on with AI agents every day.',
       cta: 'See My Work',
+      downloadCv: 'Download CV',
     },
     counter: {
       web: 'Years building for the web (since 2021)',
@@ -75,6 +77,19 @@ export const en = {
       subtitle: 'From frontend engineering and e-commerce to product leadership at StoA.',
       now: 'Now',
       location: 'Istanbul',
+      education: {
+        title: 'Education',
+        university: 'Istanbul Aydın University',
+        degree: 'B.Sc. Software Engineering',
+        date: '2016 - 2021',
+      },
+      languages: {
+        title: 'Languages',
+        english: 'English',
+        englishLevel: 'fluent, professional',
+        turkish: 'Turkish',
+        turkishLevel: 'native',
+      },
       positions: {
         futureAutonoms: {
           company: 'Future Autonoms (StoA)',
@@ -231,6 +246,14 @@ export const en = {
       overline: 'Contact',
       title: 'Let’s build something.',
       subtitle: 'Tell me what you’re working on or what you’d like to discuss.',
+      direct: {
+        email: 'Email',
+        linkedin: 'LinkedIn',
+        github: 'GitHub',
+        copyEmail: 'Copy email address',
+        copied: 'Copied',
+        copyFailed: 'Could not copy the email address',
+      },
       form: {
         name: {
           label: 'Name',
@@ -260,6 +283,8 @@ export const en = {
       social: {
         linkedin: 'Visit my LinkedIn profile',
         instagram: 'Visit my Instagram profile',
+        github: 'Visit my GitHub profile',
+        email: 'Send me an email',
       },
     },
   },

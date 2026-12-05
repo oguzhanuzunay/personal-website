@@ -1,3 +1,6 @@
+const cvPath = '/cv/Oguzhan_Uzunay_CV.pdf';
+const contactEmail = 'oguzhan.uzunay.business@gmail.com';
+
 const navLinks = [
   { key: 'work', link: '#work' },
   { key: 'experience', link: '#experience' },
@@ -122,11 +125,23 @@ const socialImgs = [
     imgPath: '/images/insta.png',
     url: 'https://www.instagram.com/oguzhanzny/',
   },
+  {
+    name: 'github',
+    imgPath: '/images/tools/github.svg',
+    url: 'https://github.com/oguzhanuzunay',
+  },
+  {
+    name: 'email',
+    imgPath: '/images/mail.svg',
+    url: `mailto:${contactEmail}`,
+  },
 ];
 
 export {
   abilities,
+  contactEmail,
   counterItems,
+  cvPath,
   expCards,
   getWords,
   navLinks,

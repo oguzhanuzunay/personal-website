@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import AnimatedCounter from '../components/AnimatedCounter';
 import HeroExperience from '../components/models/hero_models/HeroExperience';
-import { getWords } from '../constants';
+import { cvPath, getWords } from '../constants';
 
 const Hero = () => {
   const { t } = useTranslation();
@@ -55,12 +55,18 @@ const Hero = () => {
               {t('hero.description')}
             </p>
 
-            <a className="hero-work-link" href="#work">
-              {t('hero.cta')}
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                <path d="M8 2.5v10m-4-4 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
+            <div className="hero-actions">
+              <a className="hero-work-link" href="#work">
+                {t('hero.cta')}
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M8 2.5v10m-4-4 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+              <a className="hero-cv-link" href={cvPath} download target="_blank" rel="noopener noreferrer">
+                {t('hero.downloadCv')}
+                <img src="/images/download.svg" alt="" width="16" height="16" />
+              </a>
+            </div>
           </div>
         </header>
 

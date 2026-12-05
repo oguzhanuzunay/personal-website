@@ -6,6 +6,61 @@ import ContactExperience from '../components/models/contact/ContactExperience';
 import SectionHeader from '../components/ui/SectionHeader';
 import SpotlightCard from '../components/ui/SpotlightCard';
 import useScrollReveal from '../components/ui/useScrollReveal';
+import { contactEmail, socialImgs } from '../constants';
+
+const contactProfiles = socialImgs.filter(({ name }) => name === 'linkedin' || name === 'github');
+const [emailName, emailDomain] = contactEmail.split('@');
+
+const ContactLinks = () => {
+  const { t } = useTranslation();
+  const [copyStatus, setCopyStatus] = useState('');
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactEmail);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('copyFailed');
+    }
+  };
+
+  return (
+    <div className="contact-links">
+      <SpotlightCard as="div" className="contact-pill contact-email" reveal>
+        <a href={`mailto:${contactEmail}`}>
+          <img src="/images/mail.svg" alt="" width="18" height="18" />
+          <span>
+            <span className="contact-email-label">{t('contact.direct.email')}</span>
+            {emailName}@<wbr />{emailDomain}
+          </span>
+        </a>
+        <button
+          type="button"
+          className="contact-copy"
+          aria-label={t('contact.direct.copyEmail')}
+          onClick={copyEmail}
+          onBlur={() => setCopyStatus('')}
+        >
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
+            <rect x="5.5" y="5.5" width="8.5" height="8.5" rx="1.5" />
+            <path d="M10.5 3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5" strokeLinecap="round" />
+          </svg>
+        </button>
+        <span className="contact-copy-status" role="status">
+          {copyStatus && t(`contact.direct.${copyStatus}`)}
+        </span>
+      </SpotlightCard>
+      {contactProfiles.map(({ name, url, imgPath }) => (
+        <SpotlightCard key={name} as="div" className="contact-pill" reveal>
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            <img src={imgPath} alt="" width="18" height="18" className={name === 'github' ? 'icon-on-dark' : undefined} />
+            {t(`contact.direct.${name}`)}
+          </a>
+        </SpotlightCard>
+      ))}
+    </div>
+  );
+};
 
 const Contact = () => {
   const { t } = useTranslation();
@@ -90,6 +145,7 @@ const Contact = () => {
           title={t('contact.title')}
           subtitle={t('contact.subtitle')}
         />
+        <ContactLinks />
         <div className="contact-grid">
           <SpotlightCard as="div" className="contact-card" reveal>
             <form ref={formRef} onSubmit={handleSubmit} className="contact-form">
