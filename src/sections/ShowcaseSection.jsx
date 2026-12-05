@@ -1,15 +1,14 @@
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import SectionHeader from '../components/ui/SectionHeader';
+import SpotlightCard from '../components/ui/SpotlightCard';
+import useScrollReveal from '../components/ui/useScrollReveal';
 import { projects } from '../constants';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const ProjectLink = ({ project, title }) => {
+const ProjectLink = ({ project, title, role }) => {
   const { width, height, x, y } = project.preview;
+  const titleId = `project-${project.key}-title`;
   const imageStyle = {
     width: `${(1600 / width) * 100}%`,
     left: `${(-x / width) * 100}%`,
@@ -21,15 +20,40 @@ const ProjectLink = ({ project, title }) => {
       href={project.url}
       target="_blank"
       rel="noopener"
-      className="project-link block rounded-xl"
+      aria-labelledby={titleId}
+      className="project-link"
     >
-      <div className="image-wrapper" style={{ aspectRatio: `${width} / ${height}` }}>
-        <img src={project.imgPath} alt="" loading="lazy" style={imageStyle} />
+      <div className="project-browser" aria-hidden="true">
+        <div className="project-browser-bar">
+          <span className="project-browser-dots"><i /><i /><i /></span>
+          <span className="project-browser-domain">{new URL(project.url).hostname}</span>
+        </div>
+        <div className="project-preview" style={{ aspectRatio: `${width} / ${height}` }}>
+          <img src={project.imgPath} alt="" loading="lazy" style={imageStyle} />
+        </div>
       </div>
-      <h3>{title}</h3>
+      <div className="project-link-copy">
+        {role && <p className="section-overline card-index">{role}</p>}
+        <h3 id={titleId}>
+          {title}
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+            <path d="M4 12 12 4m-6 0h6v6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </h3>
+      </div>
     </a>
   );
 };
+
+const ProjectIntro = ({ project, copy }) => (
+  <div className="project-intro">
+    <ProjectLink project={project} title={copy.title} role={copy.role} />
+    <p className="project-description">{copy.description}</p>
+    <ul className="card-chips">
+      {copy.chips.map((chip) => <li key={chip}>{chip}</li>)}
+    </ul>
+  </div>
+);
 
 const ShowcaseSection = () => {
   const sectionRef = useRef(null);
@@ -37,50 +61,33 @@ const ShowcaseSection = () => {
   const [featured, ...otherProjects] = projects;
   const stoa = t('work.projects.stoa', { returnObjects: true });
 
-  useGSAP(() => {
-    gsap.utils.toArray('.project', sectionRef.current).forEach((card, index) => {
-      gsap.from(card, {
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        delay: 0.3 * (index + 1),
-        scrollTrigger: {
-          trigger: card,
-          start: 'top bottom-=80',
-        },
-      });
-    });
-  }, { scope: sectionRef });
+  useScrollReveal(sectionRef);
 
   return (
-    <section id="work" ref={sectionRef} className="app-showcase">
-      <h2 className="font-semibold md:text-5xl text-3xl">{t('work.title')}</h2>
-      <div className="showcaselayout">
-        <article className="project first-project-wrapper">
-          <ProjectLink project={featured} title={stoa.title} />
-          <div className="text-content">
-            <p className="font-semibold text-white">{stoa.role}</p>
-            <p>{stoa.description}</p>
-            <h4 className="text-lg font-semibold text-white">{t('work.contributionTitle')}</h4>
-            <ul className="list-disc ms-5 space-y-3">
-              {stoa.contributions.map((contribution) => (
-                <li key={contribution}>{contribution}</li>
-              ))}
-            </ul>
-          </div>
-        </article>
+    <section id="work" ref={sectionRef} className="section-padding" aria-labelledby="work-title">
+      <div className="portfolio-inner">
+        <SectionHeader id="work-title" overline={t('work.overline')} title={t('work.title')} subtitle={t('work.subtitle')} />
+        <div className="work-grid">
+          <SpotlightCard className="project-card project-feature" accent={featured.accent} reveal>
+            <ProjectIntro project={featured} copy={stoa} />
+            <div className="project-contributions">
+              <h4>{t('work.contributionTitle')}</h4>
+              <ol role="list">
+                {stoa.contributions.map((contribution, index) => (
+                  <li key={contribution}>
+                    <span className="section-overline card-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                    <p>{contribution}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </SpotlightCard>
 
-        <div className="project-list-wrapper">
-          {otherProjects.map((project) => {
-            const copy = t(`work.projects.${project.key}`, { returnObjects: true });
-
-            return (
-              <article className="project min-w-0" key={project.key}>
-                <ProjectLink project={project} title={copy.title} />
-                <p className="text-content">{copy.description}</p>
-              </article>
-            );
-          })}
+          {otherProjects.map((project) => (
+            <SpotlightCard key={project.key} className="project-card" accent={project.accent} reveal>
+              <ProjectIntro project={project} copy={t(`work.projects.${project.key}`, { returnObjects: true })} />
+            </SpotlightCard>
+          ))}
         </div>
       </div>
     </section>

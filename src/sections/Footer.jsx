@@ -5,25 +5,27 @@ const Footer = () => {
   const { t } = useTranslation();
 
   return (
-    <footer className="footer">
-      <div className="footer-container">
-        <div className="socials">
+    <footer className="portfolio-footer">
+      <div className="portfolio-inner footer-layout">
+        <div className="footer-identity">
+          <p>Oğuzhan Uzunay</p>
+          <p>{t('hero.title.first')} · {t('hero.title.second')}</p>
+        </div>
+        <ul className="footer-socials" role="list">
           {socialImgs.map(({ name, imgPath, url }) => (
-            <a
-              key={name}
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="icon"
-              aria-label={t(`footer.social.${name}`)}
-            >
-              <img src={imgPath} alt="" />
-            </a>
+            <li key={name}>
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t(`footer.social.${name}`)}
+              >
+                <img src={imgPath} alt="" width="20" height="20" />
+              </a>
+            </li>
           ))}
-        </div>
-        <div className="text-center md:text-end">
-          <div>© {new Date().getFullYear()} Oğuzhan Uzunay. {t('footer.rights')}</div>
-        </div>
+        </ul>
+        <p className="footer-rights">© {new Date().getFullYear()} Oğuzhan Uzunay. {t('footer.rights')}</p>
       </div>
     </footer>
   );

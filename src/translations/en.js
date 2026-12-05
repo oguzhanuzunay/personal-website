@@ -29,14 +29,23 @@ export const en = {
       companies: 'Companies co-founded',
       brands: 'Global brands supported at Insider',
       products: 'Live products at Future Autonoms',
+      overlines: {
+        web: 'Since 2021',
+        companies: 'Co-founded',
+        brands: 'At Insider',
+        products: 'Live',
+      },
     },
     work: {
-      title: 'Selected Work',
+      overline: 'Selected Work',
+      title: 'Products I’ve built and shipped.',
+      subtitle: 'An AI recruitment platform, a candidate waitlist, and a company website.',
       contributionTitle: 'What I did',
       projects: {
         stoa: {
           title: 'StoA - AI recruitment platform',
           role: 'Co-founder & Product Lead',
+          chips: ['AI recruitment', 'Voice AI', 'Pricing', 'Onboarding', 'Privacy by design'],
           description:
             'StoA is a two-sided AI recruitment platform for candidates and employers. It checks CV claims, runs first-round voice screenings, and ranks candidates. Employers make the hiring decisions.',
           contributions: [
@@ -49,23 +58,29 @@ export const en = {
         },
         swipeToApply: {
           title: 'SwipeToApply - Candidate experience',
+          chips: ['Next.js', 'Cloudflare', 'Waitlist'],
           description:
             'A waitlist for a product where candidates apply with a swipe, built with Next.js and Cloudflare. The waitlist is the first step in the candidate funnel, followed by a CV generator.',
         },
         futureAutonoms: {
           title: 'Future Autonoms - Company website',
+          chips: ['Next.js', 'Company site'],
           description: 'The company website for the hiring ecosystem, built with Next.js.',
         },
       },
     },
     experience: {
-      title: 'Experience',
+      overline: 'Experience',
+      title: 'Five companies. Building for the web.',
+      subtitle: 'From frontend engineering and e-commerce to product leadership at StoA.',
+      now: 'Now',
       location: 'Istanbul',
       positions: {
         futureAutonoms: {
           company: 'Future Autonoms (StoA)',
           title: 'Co-founder & Product Lead',
           date: 'Feb 2026 - Present',
+          chips: ['Roadmap', 'User acceptance testing', 'Pricing', 'Privacy by design'],
           responsibilities: [
             'Own the product vision, roadmap, and backlog for StoA. Define requirements and acceptance criteria with engineering.',
             'Run the pull request release flow and user acceptance testing, and make production release decisions.',
@@ -77,6 +92,7 @@ export const en = {
           company: 'Dizayn Group',
           title: 'Frontend Developer',
           date: 'Apr 2024 - Feb 2026',
+          chips: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Git'],
           responsibilities: [
             'Built and maintained company websites and a B2B portal using Next.js, React, TypeScript, and Tailwind CSS.',
             'Built responsive interfaces and worked with Git in an agile workflow.',
@@ -86,6 +102,7 @@ export const en = {
           company: 'Red Queen',
           title: 'Co-founder',
           date: 'Feb 2023 - Apr 2024',
+          chips: ['D2C e-commerce', 'Conversion rate optimisation', 'Remarketing'],
           responsibilities: [
             'Owned the end-to-end D2C e-commerce business, including the website and conversion rate optimisation.',
             'Automated checkout and operations and managed remarketing.',
@@ -95,6 +112,7 @@ export const en = {
           company: 'Insider',
           title: 'Frontend Developer & Technical Support Engineer',
           date: 'Sep 2021 - Feb 2023',
+          chips: ['JavaScript', 'jQuery', 'React', 'Confluence', 'Technical support'],
           responsibilities: [
             'Built personalised on-site campaigns for Turkish Airlines, Singapore Airlines, Samsung, and Allianz with Insider’s JavaScript library, HTML, CSS, JavaScript, jQuery, and React.',
             'Provided one-on-one technical support with a 100% satisfaction rate.',
@@ -105,6 +123,7 @@ export const en = {
           company: 'Model ERP',
           title: 'Frontend Developer (client: Beko Global)',
           date: 'Jan 2021 - Sep 2021',
+          chips: ['HTML', 'JavaScript', 'CSS', 'jQuery', 'SQL'],
           responsibilities: [
             'Built responsive, cross-browser interfaces using HTML, JavaScript, CSS, jQuery, and SQL.',
           ],
@@ -112,15 +131,20 @@ export const en = {
       },
     },
     abilities: {
+      overline: 'How I Work',
+      title: 'Principles I build by.',
       outcomes: {
+        overline: 'Outcome',
         title: 'Start with the outcome',
         description: 'Use product goals and metrics to decide what belongs on the roadmap.',
       },
       releases: {
+        overline: 'Releases',
         title: 'Ship in small steps',
         description: 'Work closely with engineers and break changes into small releases.',
       },
       interface: {
+        overline: 'Interface',
         title: 'Care about UI details',
         description: 'Bring a frontend perspective to the small interaction details that shape usability.',
       },
@@ -204,7 +228,9 @@ export const en = {
       video: { idea: 'Idea', build: 'Build', launch: 'Launch' },
     },
     contact: {
-      title: 'Get in Touch',
+      overline: 'Contact',
+      title: 'Let’s build something.',
+      subtitle: 'Tell me what you’re working on or what you’d like to discuss.',
       form: {
         name: {
           label: 'Name',

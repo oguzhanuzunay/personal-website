@@ -4,7 +4,6 @@ import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import AnimatedCounter from '../components/AnimatedCounter';
-import Button from '../components/Button';
 import HeroExperience from '../components/models/hero_models/HeroExperience';
 import { getWords } from '../constants';
 
@@ -56,11 +55,12 @@ const Hero = () => {
               {t('hero.description')}
             </p>
 
-            <Button
-              text={t('hero.cta')}
-              className="md:w-80 md:h-16 w-60 h-12"
-              href="#work"
-            />
+            <a className="hero-work-link" href="#work">
+              {t('hero.cta')}
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 2.5v10m-4-4 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
           </div>
         </header>
 

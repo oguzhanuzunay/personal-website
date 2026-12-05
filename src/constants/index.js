@@ -41,63 +41,72 @@ const toolboxIcons = {
 };
 
 const counterItems = [
-  { key: 'web', value: 5, suffix: '+' },
-  { key: 'companies', value: 2, suffix: '' },
-  { key: 'brands', value: 4, suffix: '' },
-  { key: 'products', value: 3, suffix: '' },
+  { key: 'web', value: 5, suffix: '+', accent: '#38bdf8' },
+  { key: 'companies', value: 2, suffix: '', accent: '#a78bfa' },
+  { key: 'brands', value: 4, suffix: '', accent: '#f59e0b' },
+  { key: 'products', value: 3, suffix: '', accent: '#34d399' },
 ];
 
 const projects = [
   {
     key: 'stoa',
+    accent: '#34d399',
     url: 'https://stoahr.com',
     imgPath: '/images/projects/stoahr.png',
     preview: { width: 1600, height: 520, x: 0, y: 0 },
   },
   {
     key: 'swipeToApply',
+    accent: '#38bdf8',
     url: 'https://swipetoapply.com',
     imgPath: '/images/projects/swipetoapply.png',
     preview: { width: 700, height: 165, x: 190, y: 145 },
   },
   {
     key: 'futureAutonoms',
+    accent: '#a78bfa',
     url: 'https://futureautonoms.com',
     imgPath: '/images/projects/futureautonoms.png',
-    preview: { width: 1600, height: 370, x: 0, y: 0 },
+    preview: { width: 1420, height: 335, x: 90, y: 0 },
   },
 ];
 
 const abilities = [
-  { key: 'outcomes', imgPath: '/images/seo.png' },
-  { key: 'releases', imgPath: '/images/time.png' },
-  { key: 'interface', imgPath: '/images/chat.png' },
+  { key: 'outcomes', accent: '#a78bfa' },
+  { key: 'releases', accent: '#34d399' },
+  { key: 'interface', accent: '#38bdf8' },
 ];
 
 const expCards = [
   {
     key: 'futureAutonoms',
-    imgPath: '/images/exp-future-autonoms.png',
+    accent: '#a78bfa',
+    startYear: 2026,
+    current: true,
     logoPath: '/images/logo-future-autonoms.png',
   },
   {
     key: 'dizaynGroup',
-    imgPath: '/images/exp1.png',
+    accent: '#639bff',
+    startYear: 2024,
     logoPath: '/images/logo1.png',
   },
   {
     key: 'redQueen',
-    imgPath: '/images/exp2.png',
+    accent: '#f26c7a',
+    startYear: 2023,
     logoPath: '/images/logo2.png',
   },
   {
     key: 'insider',
-    imgPath: '/images/exp3.png',
+    accent: '#c9c9d3',
+    startYear: 2021,
     logoPath: '/images/logo3.png',
   },
   {
     key: 'modelErp',
-    imgPath: '/images/exp-model-erp.png',
+    accent: '#ff8070',
+    startYear: 2021,
     logoPath: '/images/logo-model-erp.png',
   },
 ];

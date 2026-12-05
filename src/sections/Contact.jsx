@@ -2,11 +2,14 @@ import emailjs from '@emailjs/browser';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import TitleHeader from '../components/TitleHeader';
 import ContactExperience from '../components/models/contact/ContactExperience';
+import SectionHeader from '../components/ui/SectionHeader';
+import SpotlightCard from '../components/ui/SpotlightCard';
+import useScrollReveal from '../components/ui/useScrollReveal';
 
 const Contact = () => {
   const { t } = useTranslation();
+  const sectionRef = useRef(null);
   const formRef = useRef(null);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState({ type: '', message: '' }); // success, error
@@ -15,6 +18,8 @@ const Contact = () => {
     email: '',
     message: '',
   });
+
+  useScrollReveal(sectionRef);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -77,97 +82,78 @@ const Contact = () => {
   };
 
   return (
-    <section
-      id="contact"
-      className="flex-center section-padding"
-    >
-      <div className="w-full h-full md:px-10 px-5">
-        <TitleHeader title={t('contact.title')} />
-        <div className="grid-12-cols mt-16">
-          <div className="xl:col-span-5">
-            <div className="flex-center card-border rounded-xl p-10">
-              <form
-                ref={formRef}
-                onSubmit={handleSubmit}
-                className="w-full flex flex-col gap-7"
-              >
-                <div>
-                  <label htmlFor="from_name">{t('contact.form.name.label')}</label>
-                  <input
-                    type="text"
-                    id="from_name"
-                    name="from_name"
-                    value={form.name}
-                    onChange={handleChange}
-                    placeholder={t('contact.form.name.placeholder')}
-                    className="w-full px-4 py-4 md:text-base text-sm placeholder:text-[#aaa] bg-[#151030] rounded-md"
-                    required
-                  />
-                </div>
+    <section id="contact" ref={sectionRef} className="section-padding" aria-labelledby="contact-title">
+      <div className="portfolio-inner">
+        <SectionHeader
+          id="contact-title"
+          overline={t('contact.overline')}
+          title={t('contact.title')}
+          subtitle={t('contact.subtitle')}
+        />
+        <div className="contact-grid">
+          <SpotlightCard as="div" className="contact-card" reveal>
+            <form ref={formRef} onSubmit={handleSubmit} className="contact-form">
+              <div>
+                <label htmlFor="from_name">{t('contact.form.name.label')}</label>
+                <input
+                  type="text"
+                  id="from_name"
+                  name="from_name"
+                  value={form.name}
+                  onChange={handleChange}
+                  placeholder={t('contact.form.name.placeholder')}
+                  required
+                />
+              </div>
 
-                <div>
-                  <label htmlFor="from_email">{t('contact.form.email.label')}</label>
-                  <input
-                    type="email"
-                    id="from_email"
-                    name="from_email"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder={t('contact.form.email.placeholder')}
-                    className="w-full px-4 py-4 md:text-base text-sm placeholder:text-[#aaa] bg-[#151030] rounded-md"
-                    required
-                  />
-                </div>
+              <div>
+                <label htmlFor="from_email">{t('contact.form.email.label')}</label>
+                <input
+                  type="email"
+                  id="from_email"
+                  name="from_email"
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder={t('contact.form.email.placeholder')}
+                  required
+                />
+              </div>
 
-                <div>
-                  <label htmlFor="message">{t('contact.form.message.label')}</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={form.message}
-                    onChange={handleChange}
-                    placeholder={t('contact.form.message.placeholder')}
-                    className="w-full px-4 py-4 md:text-base text-sm placeholder:text-[#aaa] bg-[#151030] rounded-md"
-                    rows="5"
-                    required
-                  />
-                </div>
+              <div>
+                <label htmlFor="message">{t('contact.form.message.label')}</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  placeholder={t('contact.form.message.placeholder')}
+                  rows="5"
+                  required
+                />
+              </div>
 
-                {status.message && (
-                  <div
-                    className={`text-sm ${
-                      status.type === 'success' ? 'text-green-500' : 'text-red-500'
-                    }`}
-                  >
-                    {status.message}
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={loading}
+              {status.message && (
+                <div
+                  role="status"
+                  className={`text-sm ${status.type === 'success' ? 'text-green-500' : 'text-red-500'}`}
                 >
-                  <div className="cta-button group">
-                    <div className="bg-circle" />
-                    <p className="text">
-                      {loading ? t('contact.form.button.sending') : t('contact.form.button.send')}
-                    </p>
-                    <div className="arrow-wrapper">
-                      <img
-                        src="/images/arrow-down.svg"
-                        alt="arrow"
-                      />
-                    </div>
-                  </div>
-                </button>
-              </form>
-            </div>
-          </div>
-          <div className="xl:col-span-7 min-h-96">
-            <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
+                  {status.message}
+                </div>
+              )}
+
+              <button className="contact-submit" type="submit" disabled={loading}>
+                {loading ? t('contact.form.button.sending') : t('contact.form.button.send')}
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M2.5 8h10m-4-4 4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </form>
+          </SpotlightCard>
+          <SpotlightCard as="div" className="contact-scene" reveal>
+            <div className="contact-canvas">
               <ContactExperience />
             </div>
-          </div>
+          </SpotlightCard>
         </div>
       </div>
     </section>

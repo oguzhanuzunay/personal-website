@@ -29,14 +29,23 @@ export const tr = {
       companies: 'Kurucu ortağı olduğum şirket',
       brands: 'Insider’da destek verdiğim global marka',
       products: 'Future Autonoms’ta yayındaki ürün',
+      overlines: {
+        web: '2021’den beri',
+        companies: 'Kurucu ortaklık',
+        brands: 'INSIDER’DA',
+        products: 'Yayında',
+      },
     },
     work: {
-      title: 'Seçili Çalışmalar',
+      overline: 'Seçili İşler',
+      title: 'Geliştirip yayına aldığım ürünler.',
+      subtitle: 'Yapay zekâ destekli bir işe alım platformu, adaylar için bir bekleme listesi ve bir şirket sitesi.',
       contributionTitle: 'Katkılarım',
       projects: {
         stoa: {
           title: 'StoA - Yapay zekâ destekli işe alım platformu',
           role: 'Kurucu Ortak ve Ürün Lideri',
+          chips: ['Yapay zekâ ile işe alım', 'Sesli yapay zekâ', 'Fiyatlandırma', 'Ürüne başlangıç', 'Tasarımda gizlilik'],
           description:
             'StoA, adayları ve işverenleri buluşturan bir işe alım platformu. Özgeçmişteki beyanları kontrol eder, ilk tur sesli ön görüşmeleri yürütür ve adayları sıralar. İşe alım kararını işveren verir.',
           contributions: [
@@ -49,23 +58,29 @@ export const tr = {
         },
         swipeToApply: {
           title: 'SwipeToApply - Aday deneyimi',
+          chips: ['Next.js', 'Cloudflare', 'Bekleme listesi'],
           description:
             'Adayların kaydırarak başvurduğu ürün için Next.js ve Cloudflare ile hazırlanmış bir bekleme listesi sayfası. Aday yolculuğunun ilk adımı bekleme listesi, ikinci adımı ise özgeçmiş oluşturucu.',
         },
         futureAutonoms: {
           title: 'Future Autonoms - Şirket sitesi',
+          chips: ['Next.js', 'Şirket sitesi'],
           description: 'İşe alım ekosistemi için Next.js ile geliştirilen şirket sitesi.',
         },
       },
     },
     experience: {
-      title: 'Deneyim',
+      overline: 'Deneyim',
+      title: 'Beş şirkette web için ürün geliştirdim.',
+      subtitle: 'StoA’da ürün liderliğinden önce frontend geliştirme ve e-ticaret alanlarında çalıştım.',
+      now: 'Şimdi',
       location: 'İstanbul',
       positions: {
         futureAutonoms: {
           company: 'Future Autonoms (StoA)',
           title: 'Kurucu Ortak ve Ürün Lideri',
           date: 'Şubat 2026 - Günümüz',
+          chips: ['Yol haritası', 'Kullanıcı kabul testleri', 'Fiyatlandırma', 'Tasarımda gizlilik'],
           responsibilities: [
             'StoA’nın ürün vizyonunu, yol haritasını ve iş listesini yönetiyorum. Gereksinimleri ve kabul kriterlerini mühendislik ekibiyle birlikte belirliyorum.',
             'Sürüm akışını pull request’lerle yönetiyor, kullanıcı kabul testlerini yürütüyor ve canlıya geçiş kararlarını alıyorum.',
@@ -77,6 +92,7 @@ export const tr = {
           company: 'Dizayn Group',
           title: 'Frontend Geliştirici',
           date: 'Nisan 2024 - Şubat 2026',
+          chips: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Git'],
           responsibilities: [
             'Next.js, React, TypeScript ve Tailwind CSS ile şirket siteleri ve bir B2B portalı geliştirdim, bakımlarını yürüttüm.',
             'Farklı ekran boyutlarına uyumlu arayüzler geliştirdim. Çevik iş akışında Git kullandım.',
@@ -86,6 +102,7 @@ export const tr = {
           company: 'Red Queen',
           title: 'Kurucu Ortak',
           date: 'Şubat 2023 - Nisan 2024',
+          chips: ['E-ticaret', 'Dönüşüm oranı optimizasyonu', 'Yeniden pazarlama'],
           responsibilities: [
             'Doğrudan tüketiciye satış yapan e-ticaret işini, site yönetimi ve dönüşüm oranı optimizasyonu dahil olmak üzere uçtan uca yönettim.',
             'Ödeme ve operasyon süreçlerini otomatikleştirdim, yeniden pazarlamayı yönettim.',
@@ -95,6 +112,7 @@ export const tr = {
           company: 'Insider',
           title: 'Frontend Geliştirici ve Teknik Destek Mühendisi',
           date: 'Eylül 2021 - Şubat 2023',
+          chips: ['JavaScript', 'jQuery', 'React', 'Confluence', 'Teknik destek'],
           responsibilities: [
             'Turkish Airlines, Singapore Airlines, Samsung ve Allianz için site içi kişiselleştirme kampanyaları geliştirdim. Insider’ın JavaScript kütüphanesini, HTML, CSS, JavaScript, jQuery ve React’i kullandım.',
             'Bire bir teknik destek verdim ve bu destekte %100 memnuniyet oranı elde ettim.',
@@ -105,6 +123,7 @@ export const tr = {
           company: 'Model ERP',
           title: 'Frontend Geliştirici (müşteri: Beko Global)',
           date: 'Ocak 2021 - Eylül 2021',
+          chips: ['HTML', 'JavaScript', 'CSS', 'jQuery', 'SQL'],
           responsibilities: [
             'HTML, JavaScript, CSS, jQuery ve SQL kullanarak farklı ekran boyutlarında ve tarayıcılarda çalışan arayüzler geliştirdim.',
           ],
@@ -112,15 +131,20 @@ export const tr = {
       },
     },
     abilities: {
+      overline: 'Nasıl Çalışırım',
+      title: 'Ürün geliştirme ilkelerim.',
       outcomes: {
+        overline: 'Sonuç',
         title: 'Önce sonuç',
         description: 'Yol haritasındaki öncelikleri ürün hedeflerine ve metriklere göre belirle.',
       },
       releases: {
+        overline: 'Sürümler',
         title: 'Küçük adımlarla yayınla',
         description: 'Mühendislerle yakın çalış ve değişiklikleri küçük sürümler halinde yayınla.',
       },
       interface: {
+        overline: 'Arayüz',
         title: 'Arayüz detaylarına özen göster',
         description: 'Kullanımı etkileyen küçük etkileşimleri frontend bakışıyla ele al.',
       },
@@ -204,7 +228,9 @@ export const tr = {
       video: { idea: 'Fikir', build: 'Geliştir', launch: 'Yayınla' },
     },
     contact: {
-      title: 'İletişim',
+      overline: 'İletişim',
+      title: 'Birlikte bir şey kuralım.',
+      subtitle: 'Üzerinde çalıştığınız işi veya konuşmak istediğiniz konuyu anlatın.',
       form: {
         name: {
           label: 'Adınız',

@@ -9,16 +9,15 @@ const ContactExperience = () => {
 
   return (
     <Canvas shadows camera={{ position: [0, 3, 7], fov: 45 }}>
-      <ambientLight intensity={0.5} color="#fff4e6" />
-
-      <directionalLight position={[5, 5, 3]} intensity={2.5} color="#ffd9b3" />
+      <ambientLight intensity={0.75} color="#f1eaff" />
 
       <directionalLight
-        position={[5, 9, 1]}
+        position={[-3, 7, 5]}
         castShadow
-        intensity={2.5}
-        color="#ffd9b3"
+        intensity={2.2}
+        color="#ffdfbc"
       />
+      <directionalLight position={[5, 5, -4]} intensity={1.7} color="#b9bcff" />
 
       <OrbitControls
         enableZoom={false}
@@ -33,7 +32,7 @@ const ContactExperience = () => {
           rotation={[-Math.PI / 2, 0, 0]}
         >
           <planeGeometry args={[30, 30]} />
-          <meshStandardMaterial color="#a46b2d" />
+          <shadowMaterial color="#030208" opacity={0.34} />
         </mesh>
       </group>
 

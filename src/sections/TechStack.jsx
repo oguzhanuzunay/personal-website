@@ -1,6 +1,4 @@
-import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -12,9 +10,10 @@ import GrowthDemo from '../components/skill-demos/GrowthDemo';
 import ProductDemo from '../components/skill-demos/ProductDemo';
 import VideoDemo from '../components/skill-demos/VideoDemo';
 import VoiceDemo from '../components/skill-demos/VoiceDemo';
+import SectionHeader from '../components/ui/SectionHeader';
+import SpotlightCard from '../components/ui/SpotlightCard';
+import useScrollReveal from '../components/ui/useScrollReveal';
 import { skillCards, toolboxIcons } from '../constants';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const skillDemos = {
   product: ProductDemo,
@@ -29,22 +28,6 @@ const skillDemos = {
 
 const pipelineStages = ['product', 'design', 'frontend', 'growth', 'automation', 'video'];
 const skillAccents = Object.fromEntries(skillCards.map(({ key, accent }) => [key, accent]));
-const canHover = '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
-
-function moveSpotlight({ currentTarget, clientX, clientY, pointerType }) {
-  if (pointerType !== 'mouse' || !window.matchMedia(canHover).matches) return;
-
-  const { left, top } = currentTarget.getBoundingClientRect();
-  currentTarget.style.setProperty('--x', `${clientX - left}px`);
-  currentTarget.style.setProperty('--y', `${clientY - top}px`);
-}
-
-function replayOnHover(event) {
-  if (event.pointerType !== 'mouse' || !window.matchMedia(canHover).matches) return;
-
-  moveSpotlight(event);
-  event.currentTarget.dispatchEvent(new Event('skill-demo:replay'));
-}
 
 const Pipeline = ({ labels }) => (
   <div className="skills-rail">
@@ -64,13 +47,13 @@ const SkillCard = ({ card, number, skill, whereLabel }) => {
   const Demo = skillDemos[card.key];
 
   return (
-    <article
+    <SpotlightCard
       className={`tech-card${card.wide ? ' tech-card-wide' : ''}`}
-      style={{ '--skill-accent': card.accent }}
-      onPointerEnter={replayOnHover}
-      onPointerMove={moveSpotlight}
+      accent={card.accent}
+      reveal
+      onSpotlightEnter={(cardElement) => cardElement.dispatchEvent(new Event('skill-demo:replay'))}
     >
-      <p className="tech-card-index">{String(number).padStart(2, '0')} / {card.key.toUpperCase()}</p>
+      <p className="section-overline card-index tech-card-index">{String(number).padStart(2, '0')} / {card.key.toUpperCase()}</p>
       <div className="tech-demo-stage">
         <Demo />
       </div>
@@ -84,17 +67,17 @@ const SkillCard = ({ card, number, skill, whereLabel }) => {
           </svg>
           <span><strong>{whereLabel}</strong> {skill.where}</span>
         </p>
-        <ul className="tech-chips">
+        <ul className="card-chips">
           {skill.chips.map((chip) => <li key={chip}>{chip}</li>)}
         </ul>
       </div>
-    </article>
+    </SpotlightCard>
   );
 };
 
 const Toolbox = ({ title, chips }) => (
   <div className="skills-toolbox">
-    <h3 className="skills-overline">{title}</h3>
+    <h3 className="section-overline">{title}</h3>
     <div className="skills-marquee">
       {[false, true].map((duplicate) => (
         <ul
@@ -124,41 +107,20 @@ const TechStack = () => {
   const sectionRef = useRef(null);
   const { overline, title, subtitle, pipeline, whereLabel, skills, toolbox } = t('techStack', { returnObjects: true });
 
-  useGSAP(() => {
-    const motion = gsap.matchMedia();
-    motion.add('(prefers-reduced-motion: no-preference)', (context) => {
-      const cards = gsap.utils.toArray('.tech-card', sectionRef.current);
-      const rail = sectionRef.current.querySelector('.skills-rail');
-
-      gsap.to(rail, {
-        '--rail-progress': 1,
-        duration: 1.45,
-        ease: 'power1.inOut',
-        scrollTrigger: { trigger: rail, start: 'top 88%', once: true },
-      });
-
-      gsap.set(cards, { opacity: 0, '--card-reveal': '14px' });
-      ScrollTrigger.batch(cards, {
-        start: 'top 94%',
-        once: true,
-        interval: 0.08,
-        onEnter: (batch) => context.add(() => {
-          gsap.to(batch, { opacity: 1, '--card-reveal': '0px', duration: 0.45, stagger: 0.07, ease: 'power2.out' });
-        }),
-      });
+  useScrollReveal(sectionRef, (section) => {
+    const rail = section.querySelector('.skills-rail');
+    gsap.to(rail, {
+      '--rail-progress': 1,
+      duration: 1.45,
+      ease: 'power1.inOut',
+      scrollTrigger: { trigger: rail, start: 'top 88%', once: true },
     });
-
-    return () => motion.revert();
-  }, { scope: sectionRef });
+  });
 
   return (
     <section id="skills" ref={sectionRef} className="section-padding" aria-labelledby="skills-title">
-      <div className="skills-inner">
-        <header className="skills-header">
-          <p className="skills-overline">{overline}</p>
-          <h2 id="skills-title">{title}</h2>
-          <p className="skills-intro">{subtitle}</p>
-        </header>
+      <div className="portfolio-inner">
+        <SectionHeader id="skills-title" overline={overline} title={title} subtitle={subtitle} />
         <Pipeline labels={pipeline} />
         <div className="tech-grid">
           {skillCards.map((card, index) => (

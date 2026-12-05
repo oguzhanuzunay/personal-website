@@ -1,94 +1,81 @@
-import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GlowCard from '../components/GlowCard';
-import TitleHeader from '../components/TitleHeader';
+import SectionHeader from '../components/ui/SectionHeader';
+import SpotlightCard from '../components/ui/SpotlightCard';
+import useScrollReveal from '../components/ui/useScrollReveal';
 import { expCards } from '../constants';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const Experience = () => {
   const { t } = useTranslation();
   const sectionRef = useRef(null);
-  const timelineRef = useRef(null);
+  const { overline, title, subtitle, location, now, positions } = t('experience', { returnObjects: true });
 
-  useGSAP(() => {
-    gsap.utils.toArray('.timeline-card', sectionRef.current).forEach((card) => {
-      gsap.from(card, {
-        xPercent: -100,
-        opacity: 0,
-        duration: 1,
-        ease: 'power2.inOut',
-        scrollTrigger: { trigger: card, start: 'top 90%' },
-      });
-    });
-
-    gsap.to(timelineRef.current, {
-      scaleY: 0,
-      transformOrigin: 'bottom',
+  useScrollReveal(sectionRef, (section) => {
+    const timeline = section.querySelector('.experience-timeline');
+    const markers = timeline.querySelectorAll('.experience-marker');
+    gsap.fromTo(timeline, { '--rail-fill': '0%' }, {
+      '--rail-fill': '100%',
       ease: 'none',
       scrollTrigger: {
-        trigger: timelineRef.current.parentElement,
-        start: 'top center',
-        end: 'bottom center',
+        trigger: markers[0],
+        endTrigger: markers[markers.length - 1],
+        start: 'center center',
+        end: 'center center',
         scrub: true,
       },
     });
-  }, { scope: sectionRef });
+
+    markers.forEach((marker) => {
+      gsap.fromTo(marker, { '--marker-fill': 0 }, {
+        '--marker-fill': 1,
+        duration: 0.25,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: marker, start: 'center center', toggleActions: 'play none none reverse' },
+      });
+    });
+  });
 
   return (
-    <section id="experience" ref={sectionRef} className="flex-center section-padding xl:px-0">
-      <div className="w-full md:px-20 px-5">
-        <TitleHeader title={t('experience.title')} />
-        <div className="relative mt-16 md:mt-24">
-          <div className="timeline-wrapper" aria-hidden="true">
-            <div className="timeline" ref={timelineRef} />
-            <div className="gradient-line h-full" />
-          </div>
-          <div className="relative z-40 xl:space-y-24 space-y-12">
-            {expCards.map(({ key, imgPath, logoPath, initials }) => {
-              const position = t(`experience.positions.${key}`, { returnObjects: true });
+    <section id="experience" ref={sectionRef} className="section-padding" aria-labelledby="experience-title">
+      <div className="portfolio-inner">
+        <SectionHeader id="experience-title" overline={overline} title={title} subtitle={subtitle} />
+        <ol className="experience-timeline" style={{ '--entry-count': expCards.length }} role="list">
+          {expCards.map(({ key, logoPath, accent, startYear, current }) => {
+            const { company, title: role, date, responsibilities, chips } = positions[key];
 
-              return (
-                <article key={key} className="exp-card-wrapper">
-                  <div className="hidden xl:block" aria-hidden="true">
-                    <GlowCard>
-                      {imgPath ? (
-                        <img src={imgPath} alt="" className="max-h-28 max-w-full object-contain" />
-                      ) : (
-                        <span className="text-5xl font-semibold text-white-50">{initials}</span>
-                      )}
-                    </GlowCard>
-                  </div>
-                  <div className="flex items-start md:gap-10 gap-4">
-                    <div className="timeline-logo" aria-hidden="true">
-                      {logoPath ? (
-                        <img src={logoPath} alt="" className="size-6 object-contain md:size-12" />
-                      ) : (
-                        <span className="font-semibold text-white-50">{initials}</span>
-                      )}
+            return (
+              <li key={key} className="experience-entry" style={{ '--role-accent': accent }}>
+                <div className="experience-marker" aria-hidden="true">
+                  <span className="experience-year">{startYear}</span>
+                  <span className="experience-dot" />
+                </div>
+                <SpotlightCard className="experience-card" accent={accent} reveal>
+                  <header className="experience-card-header">
+                    <div className={`experience-logo${current ? ' experience-logo-current' : ''}`}>
+                      <img src={logoPath} alt="" width="56" height="56" />
                     </div>
-                    <div className="min-w-0">
-                      <h3 className="text-lg font-medium text-white-50">{position.company}</h3>
-                      <p className="mt-1 text-xl md:text-3xl font-semibold">{position.title}</p>
-                      <p className="mt-3 text-white-50">
-                        {t('experience.location')} · {position.date}
-                      </p>
-                      <ul className="list-disc ms-5 mt-4 space-y-2 text-white-50 md:text-lg">
-                        {position.responsibilities.map((responsibility) => (
-                          <li key={responsibility}>{responsibility}</li>
-                        ))}
-                      </ul>
+                    <div className="experience-heading">
+                      <div className="experience-company">
+                        <p>{company}</p>
+                        {current && <span className="experience-now">{now}</span>}
+                      </div>
+                      <h3>{role}</h3>
                     </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
+                    <p className="experience-meta">{location} · {date}</p>
+                  </header>
+                  <ul className="experience-bullets" role="list">
+                    {responsibilities.map((responsibility) => <li key={responsibility}>{responsibility}</li>)}
+                  </ul>
+                  <ul className="card-chips experience-chips" role="list">
+                    {chips.map((chip) => <li key={chip}>{chip}</li>)}
+                  </ul>
+                </SpotlightCard>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
