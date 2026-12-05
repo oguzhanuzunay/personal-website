@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+        --ink: #f7f8ff;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      h1, p, ol { margin: 0; }
+
+      main {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        width: 1200px;
+        height: 630px;
+        padding: 76px 76px 66px;
+        color: var(--ink);
+        font-family: 'Mona Sans', 'Avenir Next', sans-serif;
+        background: radial-gradient(
+          ellipse at 92% 14%, color-mix(in srgb, var(--product) 15%, #0e0e10), #0e0e10 61%
+        );
+      }
+
+      main::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background-image:
+          linear-gradient(90deg, #ddd6ff14 1px, transparent 1px),
+          linear-gradient(#ddd6ff14 1px, transparent 1px);
+        background-size: 40px 40px;
+        mask-image: radial-gradient(ellipse at 92% 21%, #000, transparent 69%);
+        content: '';
+      }
+
+      .overline {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #d9ceff;
+        font: 600 20px / 26px var(--font-mono);
+        letter-spacing: 0.16em;
+      }
+
+      .overline::before {
+        width: 24px;
+        height: 2px;
+        border-radius: 2px;
+        background: color-mix(in srgb, var(--product) 60%, #e5d9ff);
+        content: '';
+      }
+
+      h1 {
+        margin-block-start: 24px;
+        font-size: 118px;
+        font-weight: 600;
+        line-height: 1.03;
+        letter-spacing: -0.065em;
+      }
+
+      .subline {
+        margin-block-start: 13px;
+        color: #d9ecff;
+        font-size: 36px;
+        font-weight: 500;
+        line-height: 1.25;
+        letter-spacing: -0.025em;
+      }
+
+      .role {
+        margin-block-start: 12px;
+        color: #b6b7c8;
+        font-size: 25px;
+        font-weight: 500;
+        line-height: 1.32;
+      }
+
+      .stages {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        margin-block-start: auto;
+        border-block: 1px solid #b9afd72c;
+        padding: 18px 0 15px;
+        color: #babdcc;
+        font: 500 21px / 27px var(--font-mono);
+        list-style: none;
+      }
+
+      .stages::before {
+        position: absolute;
+        inset: 25px calc(100% / 12) auto;
+        height: 1px;
+        background: linear-gradient(90deg, #53456b, #384252 46%, #514863);
+        content: '';
+      }
+
+      .stages li {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: 9px;
+      }
+
+      .stages li::before {
+        width: 13px;
+        height: 13px;
+        border: 1.5px solid color-mix(in srgb, var(--stage) 72%, #a7aabc);
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--stage) 20%, #101016);
+        box-shadow: 0 0 0 4px #101016;
+        content: '';
+      }
+
+      .stages .highlight { color: #d9ecff; }
+
+      .stages .highlight::before {
+        border-color: #b6e7ff;
+        background: var(--stage);
+        box-shadow: 0 0 0 4px #12222d, 0 0 16px #38bdf865;
+      }
+
+      footer {
+        margin-block-start: 27px;
+        color: #babdcc;
+        font: 500 20px / 25px var(--font-mono);
+        letter-spacing: 0.025em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="overline">OĞUZHAN UZUNAY</p>
+        <h1>Product Builder</h1>
+        <p class="subline"></p>
+        <p class="role"></p>
+      </header>
+      <ol class="stages"></ol>
+      <footer>oguzhanuzunay.com</footer>
+    </main>
+  </body>
+</html>
